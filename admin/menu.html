@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Menu Management | Janata Restaurant</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Admin Main CSS -->
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <!-- Menu Management CSS -->
+    <link rel="stylesheet" href="../css/admin-menu.css">
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     MOBILE OVERLAY
+===================================================== -->
+
+<div class="admin-overlay" id="adminOverlay"></div>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="admin-sidebar" id="adminSidebar">
+
+    <div class="admin-logo">
+
+        <div class="admin-logo-icon">
+            <i class="fa-solid fa-utensils"></i>
+        </div>
+
+        <div class="admin-logo-text">
+            <strong>JANATA</strong>
+            <span>RESTAURANT</span>
+        </div>
+
+        <button
+            type="button"
+            class="sidebar-close"
+            id="sidebarClose">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+
+    <div class="admin-panel-label">
+        ADMIN PANEL
+    </div>
+
+
+    <nav class="admin-nav">
+
+        <a href="dashboard.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-border-all"></i>
+            </div>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <a href="orders.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+
+            <span>Orders</span>
+
+            <span class="admin-nav-badge"
+                  id="sidebarOrderCount">
+                0
+            </span>
+
+        </a>
+
+
+        <a href="bookings.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+                <i class="fa-regular fa-calendar-check"></i>
+            </div>
+
+            <span>Bookings</span>
+
+            <span class="admin-nav-badge"
+                  id="sidebarBookingCount">
+                0
+            </span>
+
+        </a>
+
+
+        <a href="menu.html"
+           class="admin-nav-link active">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <span>Menu Management</span>
+
+        </a>
+
+
+        <a href="customers.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <span>Customers</span>
+
+        </a>
+
+
+        <div class="admin-nav-divider"></div>
+
+
+        <a href="../restaurant/menu.html"
+           target="_blank"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </div>
+
+            <span>View Menu</span>
+
+        </a>
+
+    </nav>
+
+
+    <div class="admin-sidebar-bottom">
+
+        <div class="admin-profile-mini">
+
+            <div class="admin-avatar">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div class="admin-profile-mini-info">
+
+                <strong>Restaurant Admin</strong>
+                <span>Administrator</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="admin-main">
+
+
+<!-- =====================================================
+     TOPBAR
+===================================================== -->
+
+<header class="admin-topbar">
+
+    <div class="admin-topbar-left">
+
+        <button
+            type="button"
+            class="admin-menu-button"
+            id="adminMenuButton">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+
+        <div>
+
+            <span class="admin-page-eyebrow">
+                RESTAURANT MENU
+            </span>
+
+            <h1>Menu Management</h1>
+
+        </div>
+
+    </div>
+
+
+    <div class="admin-topbar-right">
+
+        <a href="../restaurant/menu.html"
+           target="_blank"
+           class="admin-top-action">
+
+            <i class="fa-solid fa-eye"></i>
+
+            <span>View Menu</span>
+
+        </a>
+
+
+        <button
+            type="button"
+            class="admin-icon-button"
+            id="refreshMenu"
+            title="Refresh Menu">
+
+            <i class="fa-solid fa-rotate"></i>
+
+        </button>
+
+
+        <div class="admin-top-profile">
+
+            <div class="admin-avatar">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div>
+
+                <strong>Admin</strong>
+                <span>Janata Restaurant</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     CONTENT
+===================================================== -->
+
+<main class="admin-content">
+
+
+<!-- =====================================================
+     HEADING
+===================================================== -->
+
+<section class="menu-admin-heading">
+
+    <div>
+
+        <span class="menu-admin-eyebrow">
+            FOOD MANAGEMENT
+        </span>
+
+        <h2>
+            Manage <span>Menu.</span>
+        </h2>
+
+        <p>
+            Add new dishes, edit prices, manage categories and
+            control which items are available to customers.
+        </p>
+
+    </div>
+
+
+    <div class="menu-heading-actions">
+
+        <button
+            type="button"
+            class="menu-secondary-action"
+            id="menuRefreshButton">
+
+            <i class="fa-solid fa-rotate"></i>
+            Refresh
+
+        </button>
+
+
+        <button
+            type="button"
+            class="menu-add-button"
+            id="openAddMenu">
+
+            <i class="fa-solid fa-plus"></i>
+            Add New Item
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     STATS
+===================================================== -->
+
+<section class="menu-admin-stats">
+
+
+    <article class="menu-stat-card">
+
+        <div class="menu-stat-icon orange">
+            <i class="fa-solid fa-utensils"></i>
+        </div>
+
+        <div>
+
+            <span>Total Items</span>
+
+            <strong id="menuTotalItems">
+                0
+            </strong>
+
+        </div>
+
+    </article>
+
+
+    <article class="menu-stat-card">
+
+        <div class="menu-stat-icon blue">
+            <i class="fa-solid fa-layer-group"></i>
+        </div>
+
+        <div>
+
+            <span>Categories</span>
+
+            <strong id="menuTotalCategories">
+                0
+            </strong>
+
+        </div>
+
+    </article>
+
+
+    <article class="menu-stat-card">
+
+        <div class="menu-stat-icon green">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <div>
+
+            <span>Available</span>
+
+            <strong id="menuAvailableItems">
+                0
+            </strong>
+
+        </div>
+
+    </article>
+
+
+    <article class="menu-stat-card">
+
+        <div class="menu-stat-icon red">
+            <i class="fa-solid fa-circle-xmark"></i>
+        </div>
+
+        <div>
+
+            <span>Unavailable</span>
+
+            <strong id="menuUnavailableItems">
+                0
+            </strong>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- =====================================================
+     FILTER TOOLBAR
+===================================================== -->
+
+<section class="menu-admin-toolbar">
+
+
+    <!-- SEARCH -->
+
+    <div class="menu-admin-search">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="search"
+            id="adminMenuSearch"
+            placeholder="Search food name or category...">
+
+    </div>
+
+
+    <!-- CATEGORY -->
+
+    <div class="menu-admin-filter">
+
+        <i class="fa-solid fa-layer-group"></i>
+
+        <select id="adminCategoryFilter">
+
+            <option value="all">
+                All Categories
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- AVAILABILITY -->
+
+    <div class="menu-admin-filter">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <select id="adminAvailabilityFilter">
+
+            <option value="all">
+                All Items
+            </option>
+
+            <option value="available">
+                Available
+            </option>
+
+            <option value="unavailable">
+                Unavailable
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- SORT -->
+
+    <div class="menu-admin-filter">
+
+        <i class="fa-solid fa-arrow-down-wide-short"></i>
+
+        <select id="adminMenuSort">
+
+            <option value="default">
+                Default
+            </option>
+
+            <option value="nameAZ">
+                Name A-Z
+            </option>
+
+            <option value="nameZA">
+                Name Z-A
+            </option>
+
+            <option value="priceLow">
+                Price Low-High
+            </option>
+
+            <option value="priceHigh">
+                Price High-Low
+            </option>
+
+        </select>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MENU TABLE
+===================================================== -->
+
+<section class="menu-admin-table-card">
+
+
+    <div class="menu-admin-table-heading">
+
+        <div>
+
+            <span>
+                RESTAURANT MENU
+            </span>
+
+            <h3>
+                Food Items
+            </h3>
+
+        </div>
+
+
+        <div class="menu-admin-result">
+
+            Showing
+
+            <strong id="menuShowingCount">
+                0
+            </strong>
+
+            items
+
+        </div>
+
+    </div>
+
+
+    <div class="menu-admin-table-wrapper">
+
+        <table class="menu-admin-table">
+
+            <thead>
+
+            <tr>
+
+                <th>Food Item</th>
+
+                <th>Category</th>
+
+                <th>Type</th>
+
+                <th>Price</th>
+
+                <th>Half Price</th>
+
+                <th>Status</th>
+
+                <th>Action</th>
+
+            </tr>
+
+            </thead>
+
+
+            <tbody id="adminMenuTableBody">
+
+                <!-- JS Generated -->
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- EMPTY -->
+
+    <div
+        class="menu-admin-empty"
+        id="menuAdminEmpty">
+
+        <div class="menu-admin-empty-icon">
+
+            <i class="fa-solid fa-utensils"></i>
+
+        </div>
+
+        <h3>No Menu Items</h3>
+
+        <p>
+            Click "Add New Item" to create your restaurant menu.
+        </p>
+
+    </div>
+
+
+    <!-- NO RESULT -->
+
+    <div
+        class="menu-admin-empty"
+        id="menuAdminNoResult">
+
+        <div class="menu-admin-empty-icon">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </div>
+
+        <h3>No Matching Items</h3>
+
+        <p>
+            Try changing your search or filters.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="admin-footer">
+
+    <p>
+
+        ©
+
+        <span id="adminCurrentYear"></span>
+
+        Janata Restaurant Admin Panel.
+
+    </p>
+
+
+    <a href="dashboard.html">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Dashboard
+
+    </a>
+
+</footer>
+
+
+</main>
+
+</div>
+
+
+<!-- =====================================================
+     ADD / EDIT MENU MODAL
+===================================================== -->
+
+<div
+    class="menu-form-modal"
+    id="menuFormModal">
+
+
+    <div
+        class="menu-form-overlay"
+        id="menuFormOverlay">
+    </div>
+
+
+    <div class="menu-form-content">
+
+
+        <!-- HEADER -->
+
+        <div class="menu-form-header">
+
+            <div>
+
+                <span id="menuFormEyebrow">
+                    NEW FOOD ITEM
+                </span>
+
+                <h2 id="menuFormTitle">
+                    Add Menu Item
+                </h2>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="menu-form-close"
+                id="menuFormClose">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <form id="adminMenuForm">
+
+
+            <input
+                type="hidden"
+                id="menuEditId">
+
+
+            <!-- NAME -->
+
+            <div class="menu-form-group">
+
+                <label for="menuItemName">
+
+                    Food Name
+                    <span>*</span>
+
+                </label>
+
+                <div class="menu-input-wrap">
+
+                    <i class="fa-solid fa-utensils"></i>
+
+                    <input
+                        type="text"
+                        id="menuItemName"
+                        placeholder="Example: Chicken Biryani"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY + TYPE -->
+
+            <div class="menu-form-grid">
+
+
+                <div class="menu-form-group">
+
+                    <label for="menuItemCategory">
+
+                        Category
+                        <span>*</span>
+
+                    </label>
+
+                    <div class="menu-input-wrap">
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                        <input
+                            type="text"
+                            id="menuItemCategory"
+                            list="menuCategoryList"
+                            placeholder="Example: Biryani Nonveg"
+                            required>
+
+                        <datalist id="menuCategoryList">
+
+                            <option value="Mutton">
+                            <option value="Non-Veg Soup">
+                            <option value="Snacks Veg">
+                            <option value="Bhetki Indian Fish">
+                            <option value="Egg Item">
+                            <option value="Bhetki Fish">
+                            <option value="Veg Soup">
+                            <option value="Veg Roll">
+                            <option value="Sweet Dish Item">
+                            <option value="Non Veg">
+                            <option value="Tandoori Veg Kababi">
+                            <option value="Tandoori Snacks Non-Veg">
+                            <option value="Non Veg Roll">
+                            <option value="Mughlai Non-Veg">
+                            <option value="Indian Veg">
+                            <option value="Rice Item">
+                            <option value="Indian Nonveg">
+                            <option value="Dal Item">
+                            <option value="Tandoori">
+                            <option value="Dosa">
+                            <option value="Pizza,Sandw & Passta">
+                            <option value="Side Dish">
+                            <option value="Biryani Nonveg">
+                            <option value="Others">
+
+                        </datalist>
+
+                    </div>
+
+                </div>
+
+
+                <div class="menu-form-group">
+
+                    <label for="menuItemType">
+                        Food Type
+                    </label>
+
+                    <div class="menu-input-wrap">
+
+                        <i class="fa-solid fa-leaf"></i>
+
+                        <select id="menuItemType">
+
+                            <option value="Veg">
+                                Veg
+                            </option>
+
+                            <option value="Non-Veg">
+                                Non-Veg
+                            </option>
+
+                            <option value="Egg">
+                                Egg
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRICE -->
+
+            <div class="menu-form-grid">
+
+
+                <div class="menu-form-group">
+
+                    <label for="menuItemPrice">
+
+                        Full / Regular Price
+                        <span>*</span>
+
+                    </label>
+
+                    <div class="menu-input-wrap">
+
+                        <span class="menu-rupee">
+                            ₹
+                        </span>
+
+                        <input
+                            type="number"
+                            id="menuItemPrice"
+                            min="0"
+                            step="1"
+                            placeholder="130"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="menu-form-group">
+
+                    <label for="menuItemHalfPrice">
+                        Half Price
+                    </label>
+
+                    <div class="menu-input-wrap">
+
+                        <span class="menu-rupee">
+                            ₹
+                        </span>
+
+                        <input
+                            type="number"
+                            id="menuItemHalfPrice"
+                            min="0"
+                            step="1"
+                            placeholder="Optional">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="menu-form-group">
+
+                <label for="menuItemDescription">
+                    Description
+                </label>
+
+                <textarea
+                    id="menuItemDescription"
+                    rows="4"
+                    placeholder="Write a short description of this food item..."></textarea>
+
+            </div>
+
+
+        
+
+           <!-- IMAGE -->
+
+<div class="menu-form-group">
+
+    <label for="menuItemImage">
+        Food Image
+    </label>
+
+    <div class="menu-input-wrap">
+
+        <i class="fa-solid fa-camera"></i>
+
+        <input
+            type="file"
+            id="menuItemImage"
+            accept="image/*">
+
+    </div>
+
+    <small>
+        Select an image from your computer
+    </small>
+
+</div>
+
+
+<!-- IMAGE PREVIEW -->
+
+<div
+    class="menu-image-preview"
+    id="menuImagePreview">
+
+    <div class="menu-preview-placeholder">
+
+        <i class="fa-regular fa-image"></i>
+
+        <span>
+            Food image preview
+        </span>
+
+    </div>
+
+</div>
+
+            <!-- AVAILABILITY -->
+
+            <div class="menu-availability-box">
+
+                <div>
+
+                    <strong>
+                        Available for Ordering
+                    </strong>
+
+                    <span>
+                        Customers can order this food item.
+                    </span>
+
+                </div>
+
+
+                <label class="menu-switch">
+
+                    <input
+                        type="checkbox"
+                        id="menuItemAvailable"
+                        checked>
+
+                    <span class="menu-switch-slider"></span>
+
+                </label>
+
+            </div>
+
+
+            <!-- FEATURED -->
+
+            <div class="menu-availability-box">
+
+                <div>
+
+                    <strong>
+                        Featured Item
+                    </strong>
+
+                    <span>
+                        Show this item in popular / featured section.
+                    </span>
+
+                </div>
+
+
+                <label class="menu-switch">
+
+                    <input
+                        type="checkbox"
+                        id="menuItemFeatured">
+
+                    <span class="menu-switch-slider"></span>
+
+                </label>
+
+            </div>
+
+
+            <!-- ACTION -->
+
+            <div class="menu-form-actions">
+
+                <button
+                    type="button"
+                    class="menu-cancel-button"
+                    id="cancelMenuForm">
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="menu-save-button">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    <span id="menuSaveButtonText">
+                        Save Menu Item
+                    </span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     DELETE CONFIRM MODAL
+===================================================== -->
+
+<div
+    class="menu-delete-modal"
+    id="menuDeleteModal">
+
+
+    <div
+        class="menu-delete-overlay"
+        id="menuDeleteOverlay">
+    </div>
+
+
+    <div class="menu-delete-content">
+
+        <div class="menu-delete-icon">
+
+            <i class="fa-regular fa-trash-can"></i>
+
+        </div>
+
+
+        <h3>
+            Delete Menu Item?
+        </h3>
+
+
+        <p>
+
+            Are you sure you want to delete
+
+            <strong id="deleteMenuItemName">
+                this item
+            </strong>?
+
+            This action cannot be undone.
+
+        </p>
+
+
+        <div class="menu-delete-actions">
+
+            <button
+                type="button"
+                id="cancelMenuDelete"
+                class="menu-delete-cancel">
+
+                Cancel
+
+            </button>
+
+
+            <button
+                type="button"
+                id="confirmMenuDelete"
+                class="menu-delete-confirm">
+
+                <i class="fa-regular fa-trash-can"></i>
+
+                Delete
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    class="admin-toast"
+    id="adminToast">
+
+
+    <div class="admin-toast-icon">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+    </div>
+
+
+    <div>
+
+        <strong id="adminToastTitle">
+            Menu Updated
+        </strong>
+
+        <span id="adminToastMessage">
+            Menu item saved successfully.
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="../js/menu-data.js"></script>
+<script src="../js/admin-menu.js"></script>
+</body>
+</html>

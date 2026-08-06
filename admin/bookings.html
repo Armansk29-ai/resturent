@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Bookings | Janata Restaurant</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <!-- Booking Admin CSS -->
+    <link rel="stylesheet" href="../css/admin-bookings.css">
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     MOBILE OVERLAY
+===================================================== -->
+
+<div class="admin-overlay" id="adminOverlay"></div>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="admin-sidebar" id="adminSidebar">
+
+    <div class="admin-logo">
+
+        <div class="admin-logo-icon">
+            <i class="fa-solid fa-utensils"></i>
+        </div>
+
+        <div class="admin-logo-text">
+            <strong>JANATA</strong>
+            <span>RESTAURANT</span>
+        </div>
+
+        <button
+            type="button"
+            class="sidebar-close"
+            id="sidebarClose">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+
+    <div class="admin-panel-label">
+        ADMIN PANEL
+    </div>
+
+
+    <nav class="admin-nav">
+
+        <!-- DASHBOARD -->
+
+        <a href="dashboard.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-border-all"></i>
+            </div>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <!-- ORDERS -->
+
+        <a href="orders.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+
+            <span>Orders</span>
+
+            <span
+                class="admin-nav-badge"
+                id="sidebarOrderCount">
+                0
+            </span>
+
+        </a>
+
+
+        <!-- BOOKINGS -->
+
+        <a href="bookings.html"
+           class="admin-nav-link active">
+
+            <div class="admin-nav-icon">
+                <i class="fa-regular fa-calendar-check"></i>
+            </div>
+
+            <span>Bookings</span>
+
+            <span
+                class="admin-nav-badge"
+                id="sidebarBookingCount">
+                0
+            </span>
+
+        </a>
+
+
+        <!-- MENU -->
+
+        <a href="menu.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <span>Menu Management</span>
+
+        </a>
+
+
+        <!-- CUSTOMERS -->
+
+        <a href="customers.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <span>Customers</span>
+
+        </a>
+
+
+        <div class="admin-nav-divider"></div>
+
+
+        <!-- WEBSITE -->
+
+        <a href="../restaurant/index.html"
+           class="admin-nav-link"
+           target="_blank">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </div>
+
+            <span>View Website</span>
+
+        </a>
+
+    </nav>
+
+
+    <div class="admin-sidebar-bottom">
+
+        <div class="admin-profile-mini">
+
+            <div class="admin-avatar">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div class="admin-profile-mini-info">
+
+                <strong>
+                    Restaurant Admin
+                </strong>
+
+                <span>
+                    Administrator
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="admin-main">
+
+
+<!-- =====================================================
+     TOPBAR
+===================================================== -->
+
+<header class="admin-topbar">
+
+    <div class="admin-topbar-left">
+
+        <button
+            type="button"
+            class="admin-menu-button"
+            id="adminMenuButton">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+
+        <div>
+
+            <span class="admin-page-eyebrow">
+                TABLE RESERVATIONS
+            </span>
+
+            <h1>Bookings</h1>
+
+        </div>
+
+    </div>
+
+
+    <div class="admin-topbar-right">
+
+        <a href="../restaurant/booking.html"
+           target="_blank"
+           class="admin-top-action">
+
+            <i class="fa-regular fa-calendar-plus"></i>
+
+            <span>
+                Booking Page
+            </span>
+
+        </a>
+
+
+        <button
+            type="button"
+            class="admin-icon-button"
+            id="refreshBookings"
+            title="Refresh Bookings">
+
+            <i class="fa-solid fa-rotate"></i>
+
+        </button>
+
+
+        <div class="admin-top-profile">
+
+            <div class="admin-avatar">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div>
+                <strong>Admin</strong>
+                <span>Janata Restaurant</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     CONTENT
+===================================================== -->
+
+<main class="admin-content">
+
+
+<!-- =====================================================
+     HEADING
+===================================================== -->
+
+<section class="bookings-heading">
+
+    <div>
+
+        <span class="bookings-eyebrow">
+            RESERVATION MANAGEMENT
+        </span>
+
+        <h2>
+            Table <span>Bookings.</span>
+        </h2>
+
+        <p>
+            Manage restaurant reservations, guest information,
+            booking dates, times and reservation status.
+        </p>
+
+    </div>
+
+
+    <button
+        type="button"
+        class="booking-refresh-btn"
+        id="bookingRefreshButton">
+
+        <i class="fa-solid fa-rotate"></i>
+
+        Refresh
+
+    </button>
+
+</section>
+
+
+<!-- =====================================================
+     STAT CARDS
+===================================================== -->
+
+<section class="booking-stats">
+
+
+    <!-- TOTAL -->
+
+    <article class="booking-stat-card">
+
+        <div class="booking-stat-icon orange">
+
+            <i class="fa-regular fa-calendar-check"></i>
+
+        </div>
+
+        <div>
+
+            <span>
+                Total Bookings
+            </span>
+
+            <strong id="bookingTotalCount">
+                0
+            </strong>
+
+        </div>
+
+    </article>
+
+
+    <!-- TODAY -->
+
+    <article class="booking-stat-card">
+
+        <div class="booking-stat-icon blue">
+
+            <i class="fa-regular fa-calendar"></i>
+
+        </div>
+
+        <div>
+
+            <span>
+                Today's Booking
+            </span>
+
+            <strong id="bookingTodayCount">
+                0
+            </strong>
+
+        </div>
+
+    </article>
+
+
+    <!-- CONFIRMED -->
+
+    <article class="booking-stat-card">
+
+        <div class="booking-stat-icon green">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+        </div>
+
+        <div>
+
+            <span>
+                Confirmed
+            </span>
+
+            <strong id="bookingConfirmedCount">
+                0
+            </strong>
+
+        </div>
+
+    </article>
+
+
+    <!-- COMPLETED -->
+
+    <article class="booking-stat-card">
+
+        <div class="booking-stat-icon purple">
+
+            <i class="fa-solid fa-utensils"></i>
+
+        </div>
+
+        <div>
+
+            <span>
+                Completed
+            </span>
+
+            <strong id="bookingCompletedCount">
+                0
+            </strong>
+
+        </div>
+
+    </article>
+
+
+    <!-- CANCELLED -->
+
+    <article class="booking-stat-card">
+
+        <div class="booking-stat-icon red">
+
+            <i class="fa-solid fa-ban"></i>
+
+        </div>
+
+        <div>
+
+            <span>
+                Cancelled
+            </span>
+
+            <strong id="bookingCancelledCount">
+                0
+            </strong>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- =====================================================
+     FILTER TOOLBAR
+===================================================== -->
+
+<section class="booking-toolbar">
+
+
+    <!-- SEARCH -->
+
+    <div class="booking-search">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="search"
+            id="bookingSearch"
+            placeholder="Search booking ID, name or phone...">
+
+    </div>
+
+
+    <!-- STATUS -->
+
+    <div class="booking-filter">
+
+        <i class="fa-solid fa-filter"></i>
+
+        <select id="bookingStatusFilter">
+
+            <option value="all">
+                All Status
+            </option>
+
+            <option value="Pending">
+                Pending
+            </option>
+
+            <option value="Confirmed">
+                Confirmed
+            </option>
+
+            <option value="Seated">
+                Seated
+            </option>
+
+            <option value="Completed">
+                Completed
+            </option>
+
+            <option value="Cancelled">
+                Cancelled
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- DATE -->
+
+    <div class="booking-date-filter">
+
+        <i class="fa-regular fa-calendar"></i>
+
+        <input
+            type="date"
+            id="bookingDateFilter">
+
+    </div>
+
+
+    <!-- SORT -->
+
+    <div class="booking-filter">
+
+        <i class="fa-solid fa-arrow-down-wide-short"></i>
+
+        <select id="bookingSort">
+
+            <option value="upcoming">
+                Upcoming First
+            </option>
+
+            <option value="newest">
+                Newest Booking
+            </option>
+
+            <option value="oldest">
+                Oldest Booking
+            </option>
+
+            <option value="guestsHigh">
+                Guests: High to Low
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- RESET -->
+
+    <button
+        type="button"
+        class="booking-reset-filter"
+        id="bookingResetFilter">
+
+        <i class="fa-solid fa-xmark"></i>
+
+        Reset
+
+    </button>
+
+</section>
+
+
+<!-- =====================================================
+     TABLE
+===================================================== -->
+
+<section class="booking-table-card">
+
+
+    <!-- TABLE HEADER -->
+
+    <div class="booking-table-heading">
+
+        <div>
+
+            <span>
+                ALL RESERVATIONS
+            </span>
+
+            <h3>
+                Customer Bookings
+            </h3>
+
+        </div>
+
+
+        <div class="booking-result-count">
+
+            Showing
+
+            <strong id="bookingShowingCount">
+                0
+            </strong>
+
+            bookings
+
+        </div>
+
+    </div>
+
+
+    <!-- TABLE -->
+
+    <div class="booking-table-wrapper">
+
+        <table class="booking-table">
+
+            <thead>
+
+            <tr>
+
+                <th>
+                    Booking ID
+                </th>
+
+                <th>
+                    Customer
+                </th>
+
+                <th>
+                    Date
+                </th>
+
+                <th>
+                    Time
+                </th>
+
+                <th>
+                    Guests
+                </th>
+
+                <th>
+                    Status
+                </th>
+
+                <th>
+                    Action
+                </th>
+
+            </tr>
+
+            </thead>
+
+
+            <tbody id="bookingTableBody">
+
+                <!-- Generated by JS -->
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- NO BOOKINGS -->
+
+    <div
+        class="booking-empty"
+        id="bookingEmpty">
+
+        <div class="booking-empty-icon">
+
+            <i class="fa-regular fa-calendar-xmark"></i>
+
+        </div>
+
+        <h3>
+            No Bookings Yet
+        </h3>
+
+        <p>
+            Customer table reservations will appear here.
+        </p>
+
+    </div>
+
+
+    <!-- FILTER NO RESULT -->
+
+    <div
+        class="booking-empty"
+        id="bookingNoResult">
+
+        <div class="booking-empty-icon">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </div>
+
+        <h3>
+            No Matching Booking
+        </h3>
+
+        <p>
+            Try changing the search or filter.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="admin-footer">
+
+    <p>
+
+        ©
+
+        <span id="adminCurrentYear"></span>
+
+        Janata Restaurant Admin Panel.
+
+    </p>
+
+
+    <a href="dashboard.html">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Dashboard
+
+    </a>
+
+</footer>
+
+
+</main>
+
+</div>
+
+
+<!-- =====================================================
+     BOOKING DETAILS MODAL
+===================================================== -->
+
+<div
+    class="booking-modal"
+    id="bookingDetailsModal">
+
+
+    <div
+        class="booking-modal-overlay"
+        id="bookingModalOverlay">
+    </div>
+
+
+    <div class="booking-modal-content">
+
+
+        <!-- HEADER -->
+
+        <div class="booking-modal-header">
+
+            <div>
+
+                <span>
+                    RESERVATION DETAILS
+                </span>
+
+                <h2 id="modalBookingId">
+                    #BOOKING
+                </h2>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="booking-modal-close"
+                id="bookingModalClose">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="booking-modal-status">
+
+            <div>
+
+                <span>
+                    Current Status
+                </span>
+
+                <strong
+                    class="booking-status"
+                    id="modalBookingStatus">
+
+                    Pending
+
+                </strong>
+
+            </div>
+
+
+            <div class="booking-status-select">
+
+                <label for="modalBookingStatusSelect">
+
+                    Update Status
+
+                </label>
+
+
+                <select id="modalBookingStatusSelect">
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Confirmed">
+                        Confirmed
+                    </option>
+
+                    <option value="Seated">
+                        Seated
+                    </option>
+
+                    <option value="Completed">
+                        Completed
+                    </option>
+
+                    <option value="Cancelled">
+                        Cancelled
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- CUSTOMER + RESERVATION -->
+
+        <div class="booking-modal-grid">
+
+
+            <!-- CUSTOMER -->
+
+            <div class="booking-detail-box">
+
+                <div class="booking-detail-title">
+
+                    <i class="fa-regular fa-user"></i>
+
+                    Customer Details
+
+                </div>
+
+
+                <div class="booking-detail-row">
+
+                    <span>Name</span>
+
+                    <strong id="modalBookingName">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="booking-detail-row">
+
+                    <span>Phone</span>
+
+                    <strong id="modalBookingPhone">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="booking-detail-row">
+
+                    <span>Email</span>
+
+                    <strong id="modalBookingEmail">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESERVATION -->
+
+            <div class="booking-detail-box">
+
+                <div class="booking-detail-title">
+
+                    <i class="fa-regular fa-calendar-check"></i>
+
+                    Reservation Details
+
+                </div>
+
+
+                <div class="booking-detail-row">
+
+                    <span>Date</span>
+
+                    <strong id="modalBookingDate">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="booking-detail-row">
+
+                    <span>Time</span>
+
+                    <strong id="modalBookingTime">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="booking-detail-row">
+
+                    <span>Guests</span>
+
+                    <strong id="modalBookingGuests">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- OCCASION -->
+
+        <div class="booking-detail-box booking-full-box">
+
+            <div class="booking-detail-title">
+
+                <i class="fa-solid fa-champagne-glasses"></i>
+
+                Occasion & Request
+
+            </div>
+
+
+            <div class="booking-detail-row">
+
+                <span>
+                    Occasion
+                </span>
+
+                <strong id="modalBookingOccasion">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="booking-special-request">
+
+                <span>
+                    Special Request
+                </span>
+
+                <p id="modalBookingRequest">
+                    No special request.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CREATED -->
+
+        <div class="booking-created-info">
+
+            <i class="fa-regular fa-clock"></i>
+
+            <span>
+
+                Booking created:
+
+                <strong id="modalBookingCreated">
+                    -
+                </strong>
+
+            </span>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        <div class="booking-modal-actions">
+
+            <button
+                type="button"
+                class="booking-secondary-btn"
+                id="closeBookingDetails">
+
+                Close
+
+            </button>
+
+
+            <button
+                type="button"
+                class="booking-save-status"
+                id="saveBookingStatus">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Save Status
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    class="admin-toast"
+    id="adminToast">
+
+    <div class="admin-toast-icon">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+    </div>
+
+    <div>
+
+        <strong id="adminToastTitle">
+            Booking Updated
+        </strong>
+
+        <span id="adminToastMessage">
+            Reservation updated successfully.
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     JS
+===================================================== -->
+
+<script src="../js/admin-bookings.js"></script>
+
+</body>
+</html>

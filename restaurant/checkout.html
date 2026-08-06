@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Janata Restaurant</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/checkout.css">
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="header scrolled" id="header">
+
+    <nav class="navbar container">
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <div class="logo-text">
+                <span>JANATA</span>
+                <small>Restaurant</small>
+            </div>
+
+        </a>
+
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="menu.html">Menu</a>
+            </li>
+
+            <li>
+                <a href="booking.html">Book Table</a>
+            </li>
+
+            <li>
+                <a href="contact.html">Contact</a>
+            </li>
+
+        </ul>
+
+
+        <div class="nav-actions">
+
+            <a href="login.html" class="nav-icon">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+
+            <a href="cart.html" class="nav-icon cart-icon">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                <span class="cart-count" id="cartCount">
+                    0
+                </span>
+
+            </a>
+
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="checkout-hero">
+
+    <div class="container">
+
+        <span class="checkout-small-title">
+            ALMOST THERE
+        </span>
+
+        <h1>
+            Complete Your
+            <span>Order.</span>
+        </h1>
+
+        <p>
+            Enter your delivery details and choose a payment method.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PROGRESS
+===================================================== -->
+
+<section class="checkout-progress">
+
+    <div class="container progress-wrapper">
+
+
+        <div class="progress-step completed">
+
+            <div class="step-circle">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <span>Cart</span>
+
+        </div>
+
+
+        <div class="progress-line completed"></div>
+
+
+        <div class="progress-step active">
+
+            <div class="step-circle">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <span>Checkout</span>
+
+        </div>
+
+
+        <div class="progress-line"></div>
+
+
+        <div class="progress-step">
+
+            <div class="step-circle">
+                <i class="fa-solid fa-receipt"></i>
+            </div>
+
+            <span>Complete</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CHECKOUT
+===================================================== -->
+
+<main class="checkout-section">
+
+    <div class="container checkout-layout">
+
+
+        <!-- =================================================
+             LEFT
+        ================================================== -->
+
+        <form class="checkout-form"
+              id="checkoutForm"
+              novalidate>
+
+
+            <!-- =============================================
+                 CONTACT INFORMATION
+            ============================================== -->
+
+            <section class="checkout-card">
+
+                <div class="checkout-card-heading">
+
+                    <div class="checkout-card-icon">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+
+                    <div>
+
+                        <span>STEP 01</span>
+
+                        <h2>Contact Information</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <!-- NAME -->
+
+                    <div class="form-group full">
+
+                        <label for="customerName">
+                            Full Name
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-regular fa-user"></i>
+
+                            <input
+                                type="text"
+                                id="customerName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                            >
+
+                        </div>
+
+                        <small class="error-message"
+                               id="nameError"></small>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="form-group">
+
+                        <label for="customerPhone">
+                            Mobile Number
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            <input
+                                type="tel"
+                                id="customerPhone"
+                                maxlength="10"
+                                inputmode="numeric"
+                                placeholder="10 digit mobile number"
+                                autocomplete="tel"
+                            >
+
+                        </div>
+
+                        <small class="error-message"
+                               id="phoneError"></small>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="customerEmail">
+                            Email Address
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="customerEmail"
+                                placeholder="example@gmail.com"
+                                autocomplete="email"
+                            >
+
+                        </div>
+
+                        <small class="error-message"
+                               id="emailError"></small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                 DELIVERY ADDRESS
+            ============================================== -->
+
+            <section class="checkout-card">
+
+                <div class="checkout-card-heading">
+
+                    <div class="checkout-card-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+
+                        <span>STEP 02</span>
+
+                        <h2>Delivery Address</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <!-- HOUSE -->
+
+                    <div class="form-group full">
+
+                        <label for="address">
+                            House / Flat / Street
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-house"></i>
+
+                            <input
+                                type="text"
+                                id="address"
+                                placeholder="House no, flat, street name"
+                                autocomplete="street-address"
+                            >
+
+                        </div>
+
+                        <small class="error-message"
+                               id="addressError"></small>
+
+                    </div>
+
+
+                    <!-- LANDMARK -->
+
+                    <div class="form-group full">
+
+                        <label for="landmark">
+                            Landmark
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-map-pin"></i>
+
+                            <input
+                                type="text"
+                                id="landmark"
+                                placeholder="Nearby landmark (optional)"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CITY -->
+
+                    <div class="form-group">
+
+                        <label for="city">
+                            City / Town
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-city"></i>
+
+                            <input
+                                type="text"
+                                id="city"
+                                placeholder="Enter city"
+                                autocomplete="address-level2"
+                            >
+
+                        </div>
+
+                        <small class="error-message"
+                               id="cityError"></small>
+
+                    </div>
+
+
+                    <!-- PINCODE -->
+
+                    <div class="form-group">
+
+                        <label for="pincode">
+                            Pincode
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-location-crosshairs"></i>
+
+                            <input
+                                type="text"
+                                id="pincode"
+                                maxlength="6"
+                                inputmode="numeric"
+                                placeholder="6 digit pincode"
+                                autocomplete="postal-code"
+                            >
+
+                        </div>
+
+                        <small class="error-message"
+                               id="pincodeError"></small>
+
+                    </div>
+
+
+                    <!-- STATE -->
+
+                    <div class="form-group full">
+
+                        <label for="state">
+                            State
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-map"></i>
+
+                            <select id="state">
+
+                                <option value="">
+                                    Select state
+                                </option>
+
+                                <option value="West Bengal">
+                                    West Bengal
+                                </option>
+
+                                <option value="Odisha">
+                                    Odisha
+                                </option>
+
+                                <option value="Jharkhand">
+                                    Jharkhand
+                                </option>
+
+                                <option value="Bihar">
+                                    Bihar
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <small class="error-message"
+                               id="stateError"></small>
+
+                    </div>
+
+
+                    <!-- INSTRUCTION -->
+
+                    <div class="form-group full">
+
+                        <label for="deliveryInstruction">
+                            Delivery Instructions
+                        </label>
+
+                        <div class="textarea-box">
+
+                            <i class="fa-regular fa-note-sticky"></i>
+
+                            <textarea
+                                id="deliveryInstruction"
+                                rows="4"
+                                maxlength="250"
+                                placeholder="Example: Call me when you reach the gate..."
+                            ></textarea>
+
+                        </div>
+
+                        <div class="character-count">
+
+                            <span id="instructionCount">0</span>/250
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                 DELIVERY TYPE
+            ============================================== -->
+
+            <section class="checkout-card">
+
+                <div class="checkout-card-heading">
+
+                    <div class="checkout-card-icon">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+
+                    <div>
+
+                        <span>STEP 03</span>
+
+                        <h2>Delivery Option</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="delivery-options">
+
+
+                    <!-- DELIVERY -->
+
+                    <label class="delivery-option active">
+
+                        <input
+                            type="radio"
+                            name="deliveryType"
+                            value="delivery"
+                            checked
+                        >
+
+                        <div class="delivery-radio"></div>
+
+                        <div class="delivery-option-icon">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </div>
+
+                        <div class="delivery-option-info">
+
+                            <strong>
+                                Home Delivery
+                            </strong>
+
+                            <span>
+                                Delivered to your address
+                            </span>
+
+                        </div>
+
+                        <small>
+                            30-45 min
+                        </small>
+
+                    </label>
+
+
+                    <!-- PICKUP -->
+
+                    <label class="delivery-option">
+
+                        <input
+                            type="radio"
+                            name="deliveryType"
+                            value="pickup"
+                        >
+
+                        <div class="delivery-radio"></div>
+
+                        <div class="delivery-option-icon">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+
+                        <div class="delivery-option-info">
+
+                            <strong>
+                                Restaurant Pickup
+                            </strong>
+
+                            <span>
+                                Pick up directly from Janata
+                            </span>
+
+                        </div>
+
+                        <small>
+                            20-30 min
+                        </small>
+
+                    </label>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                 PAYMENT
+            ============================================== -->
+
+            <section class="checkout-card">
+
+                <div class="checkout-card-heading">
+
+                    <div class="checkout-card-icon">
+                        <i class="fa-regular fa-credit-card"></i>
+                    </div>
+
+                    <div>
+
+                        <span>STEP 04</span>
+
+                        <h2>Payment Method</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="payment-options">
+
+
+                    <!-- COD -->
+
+                    <label class="payment-option active">
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="Cash on Delivery"
+                            checked
+                        >
+
+                        <div class="payment-radio"></div>
+
+
+                        <div class="payment-option-icon">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                        </div>
+
+
+                        <div class="payment-option-info">
+
+                            <strong>
+                                Cash on Delivery
+                            </strong>
+
+                            <span>
+                                Pay when your food arrives
+                            </span>
+
+                        </div>
+
+
+                        <span class="recommended-badge">
+                            Recommended
+                        </span>
+
+                    </label>
+
+
+                    <!-- UPI -->
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="UPI"
+                        >
+
+                        <div class="payment-radio"></div>
+
+
+                        <div class="payment-option-icon">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+
+
+                        <div class="payment-option-info">
+
+                            <strong>
+                                UPI Payment
+                            </strong>
+
+                            <span>
+                                Google Pay, PhonePe, Paytm
+                            </span>
+
+                        </div>
+
+                    </label>
+
+
+                    <!-- CARD -->
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="Card"
+                        >
+
+                        <div class="payment-radio"></div>
+
+
+                        <div class="payment-option-icon">
+                            <i class="fa-regular fa-credit-card"></i>
+                        </div>
+
+
+                        <div class="payment-option-info">
+
+                            <strong>
+                                Credit / Debit Card
+                            </strong>
+
+                            <span>
+                                Visa, Mastercard, RuPay
+                            </span>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+
+                <!-- IMPORTANT -->
+
+                <div class="payment-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <p>
+                        UPI and card options are currently UI
+                        selections. A real payment gateway must be
+                        connected before accepting online payments.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </form>
+
+
+        <!-- =================================================
+             RIGHT ORDER SUMMARY
+        ================================================== -->
+
+        <aside class="checkout-summary">
+
+
+            <div class="summary-heading">
+
+                <div>
+
+                    <span>YOUR ORDER</span>
+
+                    <h2>Order Summary</h2>
+
+                </div>
+
+
+                <a href="cart.html">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    Edit
+
+                </a>
+
+            </div>
+
+
+            <!-- ITEMS -->
+
+            <div class="checkout-items"
+                 id="checkoutItems">
+
+            </div>
+
+
+            <!-- MORE ITEMS -->
+
+            <button
+                type="button"
+                class="show-more-items"
+                id="showMoreItems">
+
+                View all items
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </button>
+
+
+            <!-- BILL -->
+
+            <div class="checkout-bill">
+
+
+                <div class="checkout-bill-row">
+
+                    <span>Subtotal</span>
+
+                    <strong id="checkoutSubtotal">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="checkout-bill-row discount"
+                     id="checkoutDiscountRow">
+
+                    <span>Discount</span>
+
+                    <strong id="checkoutDiscount">
+                        -₹0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="checkout-bill-row">
+
+                    <span>Delivery</span>
+
+                    <strong id="checkoutDelivery">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="checkout-bill-row">
+
+                    <span>GST</span>
+
+                    <strong id="checkoutGST">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL -->
+
+            <div class="checkout-total">
+
+                <div>
+
+                    <span>
+                        Total Amount
+                    </span>
+
+                    <small>
+                        Inclusive of all charges
+                    </small>
+
+                </div>
+
+
+                <strong id="checkoutGrandTotal">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+
+            <!-- PLACE ORDER -->
+
+            <button
+                type="submit"
+                form="checkoutForm"
+                class="place-order-btn"
+                id="placeOrderButton">
+
+                <span>
+                    Place Order
+                </span>
+
+                <strong id="placeOrderPrice">
+                    ₹0.00
+                </strong>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+
+            <!-- SECURE -->
+
+            <div class="checkout-secure">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <div>
+
+                    <strong>
+                        Secure Checkout
+                    </strong>
+
+                    <span>
+                        Your information is protected.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- DELIVERY INFO -->
+
+            <div class="checkout-delivery-info">
+
+                <div>
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <span>
+                        Estimated Delivery
+                    </span>
+
+                    <strong>
+                        30 - 45 Minutes
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <i class="fa-solid fa-motorcycle"></i>
+
+                    <span>
+                        Delivery
+                    </span>
+
+                    <strong id="deliveryStatus">
+                        Calculating...
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<!-- =====================================================
+     PROCESSING ORDER OVERLAY
+===================================================== -->
+
+<div class="order-processing"
+     id="orderProcessing">
+
+    <div class="processing-content">
+
+        <div class="processing-loader">
+
+            <i class="fa-solid fa-utensils"></i>
+
+        </div>
+
+        <h2>
+            Placing Your Order
+        </h2>
+
+        <p>
+            Preparing your order details...
+        </p>
+
+        <div class="processing-bar">
+
+            <span></span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+
+        <div class="footer-about">
+
+            <a href="index.html"
+               class="logo footer-logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+
+                <div class="logo-text">
+                    <span>JANATA</span>
+                    <small>Restaurant</small>
+                </div>
+
+            </a>
+
+
+            <p>
+                Fresh food, authentic flavours and
+                memorable dining experiences.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Restaurant</h3>
+
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="booking.html">Book Table</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>My Account</h3>
+
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="profile.html">Profile</a>
+            <a href="cart.html">Cart</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Opening Hours</h3>
+
+            <p>Monday - Sunday</p>
+
+            <strong>
+                11:00 AM - 11:00 PM
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <div class="container">
+
+            <p>
+                © <span id="currentYear"></span>
+                Janata Restaurant. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     JS
+===================================================== -->
+
+<script src="../js/checkout.js"></script>
+
+</body>
+</html>

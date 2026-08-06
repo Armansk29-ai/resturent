@@ -1,0 +1,533 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#0f0f0f;
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:40px;
+
+overflow-x:hidden;
+
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.register-container{
+
+width:1200px;
+
+background:#181818;
+
+border-radius:25px;
+
+overflow:hidden;
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+box-shadow:0 20px 60px rgba(0,0,0,.45);
+
+}
+
+
+/* =========================
+   LEFT SIDE
+========================= */
+
+.register-left{
+
+position:relative;
+
+background:url("../images/login-bg.jpg") center/cover;
+
+min-height:900px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.overlay{
+
+position:absolute;
+
+inset:0;
+
+background:rgba(0,0,0,.65);
+
+backdrop-filter:blur(2px);
+
+}
+
+.left-content{
+
+position:relative;
+
+z-index:2;
+
+color:#fff;
+
+padding:60px;
+
+text-align:center;
+
+}
+
+.left-content h1{
+
+font-size:48px;
+
+font-weight:700;
+
+margin-bottom:20px;
+
+}
+
+.left-content p{
+
+font-size:17px;
+
+line-height:1.8;
+
+opacity:.9;
+
+margin-bottom:40px;
+
+}
+
+
+/* FEATURES */
+
+.features{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:20px;
+
+}
+
+.features div{
+
+background:rgba(255,255,255,.08);
+
+border:1px solid rgba(255,255,255,.12);
+
+padding:20px;
+
+border-radius:15px;
+
+transition:.35s;
+
+}
+
+.features div:hover{
+
+transform:translateY(-5px);
+
+background:rgba(255,107,26,.18);
+
+}
+
+.features i{
+
+font-size:30px;
+
+color:#ff6b1a;
+
+margin-bottom:12px;
+
+display:block;
+
+}
+
+.features span{
+
+font-size:15px;
+
+}
+
+
+/* =========================
+   RIGHT
+========================= */
+
+.register-right{
+
+padding:50px;
+
+background:#181818;
+
+overflow-y:auto;
+
+max-height:900px;
+
+}
+
+
+/* FORM */
+
+.form-header{
+
+margin-bottom:25px;
+
+}
+
+.form-header h2{
+
+font-size:35px;
+
+color:#fff;
+
+margin-bottom:8px;
+
+}
+
+.form-header p{
+
+color:#888;
+
+}
+
+
+/* PROFILE */
+
+.profile-upload{
+
+display:flex;
+
+justify-content:center;
+
+margin-bottom:30px;
+
+}
+
+.profile-upload label{
+
+cursor:pointer;
+
+position:relative;
+
+}
+
+.profile-upload img{
+
+width:130px;
+
+height:130px;
+
+border-radius:50%;
+
+border:4px solid #ff6b1a;
+
+object-fit:cover;
+
+background:#222;
+
+}
+
+.profile-upload div{
+
+position:absolute;
+
+bottom:5px;
+
+right:5px;
+
+background:#ff6b1a;
+
+width:38px;
+
+height:38px;
+
+border-radius:50%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+color:#fff;
+
+}
+
+
+/* INPUT */
+
+.input-box{
+
+position:relative;
+
+margin-bottom:18px;
+
+}
+
+.input-box i:first-child{
+
+position:absolute;
+
+left:18px;
+
+top:18px;
+
+color:#888;
+
+}
+
+.input-box input,
+.input-box textarea,
+.input-box select{
+
+width:100%;
+
+padding:15px 15px 15px 50px;
+
+background:#111;
+
+border:1px solid #333;
+
+border-radius:12px;
+
+color:#fff;
+
+font-size:15px;
+
+outline:none;
+
+transition:.3s;
+
+}
+
+.input-box textarea{
+
+resize:none;
+
+padding-top:18px;
+
+}
+
+.input-box input:focus,
+.input-box textarea:focus,
+.input-box select:focus{
+
+border-color:#ff6b1a;
+
+box-shadow:0 0 15px rgba(255,107,26,.25);
+
+}
+
+.input-box select{
+
+appearance:none;
+
+}
+
+
+/* PASSWORD ICON */
+
+#togglePassword,
+#toggleConfirmPassword{
+
+position:absolute;
+
+right:18px;
+
+top:18px;
+
+cursor:pointer;
+
+color:#888;
+
+}
+
+
+/* DOUBLE */
+
+.double-input{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:15px;
+
+}
+
+
+/* TERMS */
+
+.terms{
+
+margin:18px 0;
+
+font-size:14px;
+
+color:#bbb;
+
+}
+
+.terms a{
+
+color:#ff6b1a;
+
+text-decoration:none;
+
+}
+
+
+/* BUTTON */
+
+.register-btn{
+
+width:100%;
+
+height:55px;
+
+border:none;
+
+border-radius:12px;
+
+background:#ff6b1a;
+
+font-size:16px;
+
+font-weight:600;
+
+color:#fff;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.register-btn:hover{
+
+transform:translateY(-3px);
+
+background:#ff7b34;
+
+}
+
+
+/* LOGIN */
+
+.login-link{
+
+text-align:center;
+
+margin-top:25px;
+
+color:#999;
+
+}
+
+.login-link a{
+
+color:#ff6b1a;
+
+text-decoration:none;
+
+font-weight:600;
+
+}
+
+
+/* SCROLLBAR */
+
+.register-right::-webkit-scrollbar{
+
+width:6px;
+
+}
+
+.register-right::-webkit-scrollbar-thumb{
+
+background:#ff6b1a;
+
+border-radius:20px;
+
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+.register-container{
+
+grid-template-columns:1fr;
+
+}
+
+.register-left{
+
+display:none;
+
+}
+
+.register-right{
+
+max-height:none;
+
+padding:35px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+body{
+
+padding:15px;
+
+}
+
+.double-input{
+
+grid-template-columns:1fr;
+
+}
+
+.form-header h2{
+
+font-size:28px;
+
+}
+
+.profile-upload img{
+
+width:100px;
+
+height:100px;
+
+}
+
+}

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Janata Restaurant</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="../css/register.css">
+
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="register-left">
+
+        <div class="overlay"></div>
+
+        <div class="left-content">
+
+            <h1>Join Janata Restaurant</h1>
+
+            <p>
+
+                Create your free account and enjoy
+
+                online ordering, table booking,
+
+                exclusive offers and fast delivery.
+
+            </p>
+
+            <div class="features">
+
+                <div>
+
+                    <i class="fa-solid fa-utensils"></i>
+
+                    <span>Premium Food</span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-motorcycle"></i>
+
+                    <span>Fast Delivery</span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    <span>Online Booking</span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-gift"></i>
+
+                    <span>Special Offers</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="register-right">
+
+        <form id="registerForm">
+
+            <div class="form-header">
+
+                <h2>Create Account</h2>
+
+                <p>
+
+                    Fill in the details below.
+
+                </p>
+
+            </div>
+
+
+            <!-- Profile Image -->
+
+            <div class="profile-upload">
+
+                <label for="profileImage">
+
+                    <img
+
+                        src="../images/user.png"
+
+                        id="previewImage"
+
+                        alt="Profile">
+
+                    <div>
+
+                        <i class="fa-solid fa-camera"></i>
+
+                    </div>
+
+                </label>
+
+                <input
+
+                    type="file"
+
+                    id="profileImage"
+
+                    accept="image/*"
+
+                    hidden>
+
+            </div>
+
+
+            <!-- Full Name -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-user"></i>
+
+                <input
+
+                    type="text"
+
+                    id="fullName"
+
+                    placeholder="Full Name"
+
+                    required>
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <input
+
+                    type="email"
+
+                    id="email"
+
+                    placeholder="Email Address"
+
+                    required>
+
+            </div>
+
+
+            <!-- Phone -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-phone"></i>
+
+                <input
+
+                    type="tel"
+
+                    id="phone"
+
+                    placeholder="Mobile Number"
+
+                    required>
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+
+                    type="password"
+
+                    id="password"
+
+                    placeholder="Password"
+
+                    required>
+
+                <i
+
+                    class="fa-solid fa-eye"
+
+                    id="togglePassword">
+
+                </i>
+
+            </div>
+
+
+            <!-- Confirm Password -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+
+                    type="password"
+
+                    id="confirmPassword"
+
+                    placeholder="Confirm Password"
+
+                    required>
+
+                <i
+
+                    class="fa-solid fa-eye"
+
+                    id="toggleConfirmPassword">
+
+                </i>
+
+            </div>
+
+
+            <!-- Date of Birth -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-calendar"></i>
+
+                <input
+
+                    type="date"
+
+                    id="dob"
+
+                    required>
+
+            </div>
+
+
+            <!-- Gender -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-venus-mars"></i>
+
+                <select id="gender">
+
+                    <option value="">
+
+                        Select Gender
+
+                    </option>
+
+                    <option>
+
+                        Male
+
+                    </option>
+
+                    <option>
+
+                        Female
+
+                    </option>
+
+                    <option>
+
+                        Other
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Address -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <textarea
+
+                    id="address"
+
+                    placeholder="Full Address"
+
+                    rows="3"></textarea>
+
+            </div>
+
+
+            <!-- State -->
+
+            <div class="double-input">
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-map"></i>
+
+                    <input
+
+                        type="text"
+
+                        id="state"
+
+                        placeholder="State">
+
+                </div>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-location-crosshairs"></i>
+
+                    <input
+
+                        type="text"
+
+                        id="pincode"
+
+                        placeholder="PIN Code">
+
+                </div>
+
+            </div>
+
+
+            <!-- Terms -->
+
+            <div class="terms">
+
+                <label>
+
+                    <input
+
+                        type="checkbox"
+
+                        id="terms"
+
+                        required>
+
+                    I agree to the
+
+                    <a href="#">
+
+                        Terms & Conditions
+
+                    </a>
+
+                </label>
+
+            </div>
+
+
+            <!-- Button -->
+
+            <button
+
+                type="submit"
+
+                class="register-btn">
+
+                Create Account
+
+            </button>
+
+
+            <div class="login-link">
+
+                Already have an account?
+
+                <a href="login.html">
+
+                    Login
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="../js/register.js"></script>
+
+</body>
+</html>

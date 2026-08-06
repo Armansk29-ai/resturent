@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Orders | Janata Restaurant</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <!-- Orders CSS -->
+    <link rel="stylesheet" href="../css/admin-orders.css">
+</head>
+
+<body>
+
+<!-- =====================================================
+     MOBILE OVERLAY
+===================================================== -->
+
+<div class="admin-overlay" id="adminOverlay"></div>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="admin-sidebar" id="adminSidebar">
+
+    <div class="admin-logo">
+
+        <div class="admin-logo-icon">
+            <i class="fa-solid fa-utensils"></i>
+        </div>
+
+        <div class="admin-logo-text">
+            <strong>JANATA</strong>
+            <span>RESTAURANT</span>
+        </div>
+
+        <button
+            type="button"
+            class="sidebar-close"
+            id="sidebarClose">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+
+    <div class="admin-panel-label">
+        <span>ADMIN PANEL</span>
+    </div>
+
+
+    <nav class="admin-nav">
+
+        <a href="dashboard.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-border-all"></i>
+            </div>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <a href="orders.html"
+           class="admin-nav-link active">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+
+            <span>Orders</span>
+
+            <span
+                class="admin-nav-badge"
+                id="sidebarOrderCount">
+                0
+            </span>
+
+        </a>
+
+
+        <a href="bookings.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+                <i class="fa-regular fa-calendar-check"></i>
+            </div>
+
+            <span>Bookings</span>
+
+            <span
+                class="admin-nav-badge"
+                id="sidebarBookingCount">
+                0
+            </span>
+
+        </a>
+
+
+        <a href="menu.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <span>Menu Management</span>
+
+        </a>
+
+
+        <a href="customers.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <span>Customers</span>
+
+        </a>
+
+
+        <div class="admin-nav-divider"></div>
+
+
+        <a href="../restaurant/index.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </div>
+
+            <span>View Website</span>
+
+        </a>
+
+    </nav>
+
+
+    <div class="admin-sidebar-bottom">
+
+        <div class="admin-profile-mini">
+
+            <div class="admin-avatar">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div class="admin-profile-mini-info">
+                <strong>Restaurant Admin</strong>
+                <span>Administrator</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="admin-main">
+
+
+    <!-- =================================================
+         TOPBAR
+    ================================================== -->
+
+    <header class="admin-topbar">
+
+        <div class="admin-topbar-left">
+
+            <button
+                type="button"
+                class="admin-menu-button"
+                id="adminMenuButton">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <div>
+
+                <span class="admin-page-eyebrow">
+                    ORDER MANAGEMENT
+                </span>
+
+                <h1>Orders</h1>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-topbar-right">
+
+            <a href="../restaurant/index.html"
+               target="_blank"
+               class="admin-top-action">
+
+                <i class="fa-solid fa-globe"></i>
+                <span>Website</span>
+
+            </a>
+
+
+            <button
+                type="button"
+                class="admin-icon-button"
+                id="refreshOrders"
+                title="Refresh Orders">
+
+                <i class="fa-solid fa-rotate"></i>
+
+            </button>
+
+
+            <div class="admin-top-profile">
+
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+                    <strong>Admin</strong>
+                    <span>Janata Restaurant</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+         CONTENT
+    ================================================== -->
+
+    <main class="admin-content">
+
+
+        <!-- =============================================
+             PAGE HEADING
+        ============================================== -->
+
+        <section class="orders-heading">
+
+            <div>
+
+                <span class="orders-eyebrow">
+                    RESTAURANT ORDERS
+                </span>
+
+                <h2>
+                    Manage <span>Orders.</span>
+                </h2>
+
+                <p>
+                    View customer orders, payment details and
+                    update delivery status.
+                </p>
+
+            </div>
+
+
+            <div class="orders-heading-actions">
+
+                <button
+                    type="button"
+                    class="orders-refresh-btn"
+                    id="ordersRefreshButton">
+
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             ORDER STATISTICS
+        ============================================== -->
+
+        <section class="orders-stats">
+
+
+            <article class="orders-stat-card">
+
+                <div class="orders-stat-icon orange">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </div>
+
+                <div>
+                    <span>Total Orders</span>
+                    <strong id="ordersTotalCount">0</strong>
+                </div>
+
+            </article>
+
+
+            <article class="orders-stat-card">
+
+                <div class="orders-stat-icon yellow">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+
+                <div>
+                    <span>Pending</span>
+                    <strong id="ordersPendingCount">0</strong>
+                </div>
+
+            </article>
+
+
+            <article class="orders-stat-card">
+
+                <div class="orders-stat-icon blue">
+                    <i class="fa-solid fa-fire-burner"></i>
+                </div>
+
+                <div>
+                    <span>Preparing</span>
+                    <strong id="ordersPreparingCount">0</strong>
+                </div>
+
+            </article>
+
+
+            <article class="orders-stat-card">
+
+                <div class="orders-stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <span>Delivered</span>
+                    <strong id="ordersDeliveredCount">0</strong>
+                </div>
+
+            </article>
+
+
+            <article class="orders-stat-card">
+
+                <div class="orders-stat-icon red">
+                    <i class="fa-solid fa-ban"></i>
+                </div>
+
+                <div>
+                    <span>Cancelled</span>
+                    <strong id="ordersCancelledCount">0</strong>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =============================================
+             FILTER BAR
+        ============================================== -->
+
+        <section class="orders-toolbar">
+
+
+            <!-- SEARCH -->
+
+            <div class="orders-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="search"
+                    id="orderSearch"
+                    placeholder="Search order ID, customer or phone...">
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="orders-filter">
+
+                <i class="fa-solid fa-filter"></i>
+
+                <select id="orderStatusFilter">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="Order Placed">
+                        Order Placed
+                    </option>
+
+                    <option value="Confirmed">
+                        Confirmed
+                    </option>
+
+                    <option value="Preparing">
+                        Preparing
+                    </option>
+
+                    <option value="Out for Delivery">
+                        Out for Delivery
+                    </option>
+
+                    <option value="Delivered">
+                        Delivered
+                    </option>
+
+                    <option value="Cancelled">
+                        Cancelled
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- PAYMENT -->
+
+            <div class="orders-filter">
+
+                <i class="fa-solid fa-credit-card"></i>
+
+                <select id="orderPaymentFilter">
+
+                    <option value="all">
+                        All Payments
+                    </option>
+
+                    <option value="COD">
+                        Cash on Delivery
+                    </option>
+
+                    <option value="UPI">
+                        UPI
+                    </option>
+
+                    <option value="Card">
+                        Card
+                    </option>
+
+                    <option value="Online">
+                        Online
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- SORT -->
+
+            <div class="orders-filter">
+
+                <i class="fa-solid fa-arrow-down-wide-short"></i>
+
+                <select id="orderSort">
+
+                    <option value="newest">
+                        Newest First
+                    </option>
+
+                    <option value="oldest">
+                        Oldest First
+                    </option>
+
+                    <option value="high">
+                        Price: High to Low
+                    </option>
+
+                    <option value="low">
+                        Price: Low to High
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             ORDERS TABLE CARD
+        ============================================== -->
+
+        <section class="orders-table-card">
+
+
+            <div class="orders-table-heading">
+
+                <div>
+
+                    <span>ALL ORDERS</span>
+
+                    <h3>Customer Orders</h3>
+
+                </div>
+
+
+                <div class="orders-result-count">
+
+                    Showing
+
+                    <strong id="ordersShowingCount">
+                        0
+                    </strong>
+
+                    orders
+
+                </div>
+
+            </div>
+
+
+            <div class="orders-table-wrapper">
+
+                <table class="orders-table">
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Order ID</th>
+
+                        <th>Customer</th>
+
+                        <th>Date</th>
+
+                        <th>Items</th>
+
+                        <th>Amount</th>
+
+                        <th>Payment</th>
+
+                        <th>Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody id="ordersTableBody">
+
+                        <!-- JS will generate orders -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div
+                class="orders-empty"
+                id="ordersEmpty">
+
+                <div class="orders-empty-icon">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                </div>
+
+                <h3>No Orders Found</h3>
+
+                <p>
+                    Customer orders will appear here.
+                </p>
+
+            </div>
+
+
+            <!-- NO SEARCH RESULT -->
+
+            <div
+                class="orders-empty"
+                id="ordersNoResult">
+
+                <div class="orders-empty-icon">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </div>
+
+                <h3>No Matching Orders</h3>
+
+                <p>
+                    Try changing your search or filters.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             FOOTER
+        ============================================== -->
+
+        <footer class="admin-footer">
+
+            <p>
+                ©
+                <span id="adminCurrentYear"></span>
+                Janata Restaurant Admin Panel.
+            </p>
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Dashboard
+
+            </a>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     ORDER DETAILS MODAL
+===================================================== -->
+
+<div
+    class="order-modal"
+    id="orderDetailsModal">
+
+
+    <div
+        class="order-modal-overlay"
+        id="orderModalOverlay">
+    </div>
+
+
+    <div class="order-modal-content">
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="order-modal-header">
+
+            <div>
+
+                <span>
+                    ORDER DETAILS
+                </span>
+
+                <h2 id="modalOrderId">
+                    #ORDER
+                </h2>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="order-modal-close"
+                id="orderModalClose">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- ORDER STATUS -->
+
+        <div class="order-modal-status">
+
+            <div>
+
+                <span>
+                    Current Status
+                </span>
+
+                <strong
+                    class="admin-status"
+                    id="modalCurrentStatus">
+
+                    Order Placed
+
+                </strong>
+
+            </div>
+
+
+            <div class="order-status-select">
+
+                <label for="modalStatusSelect">
+                    Update Status
+                </label>
+
+                <select id="modalStatusSelect">
+
+                    <option value="Order Placed">
+                        Order Placed
+                    </option>
+
+                    <option value="Confirmed">
+                        Confirmed
+                    </option>
+
+                    <option value="Preparing">
+                        Preparing
+                    </option>
+
+                    <option value="Out for Delivery">
+                        Out for Delivery
+                    </option>
+
+                    <option value="Delivered">
+                        Delivered
+                    </option>
+
+                    <option value="Cancelled">
+                        Cancelled
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- CUSTOMER + DELIVERY -->
+
+        <div class="order-modal-grid">
+
+
+            <!-- CUSTOMER -->
+
+            <div class="order-detail-box">
+
+                <div class="order-detail-title">
+
+                    <i class="fa-regular fa-user"></i>
+
+                    Customer Details
+
+                </div>
+
+
+                <div class="order-detail-row">
+
+                    <span>Name</span>
+
+                    <strong id="modalCustomerName">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="order-detail-row">
+
+                    <span>Phone</span>
+
+                    <strong id="modalCustomerPhone">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="order-detail-row">
+
+                    <span>Email</span>
+
+                    <strong id="modalCustomerEmail">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- DELIVERY -->
+
+            <div class="order-detail-box">
+
+                <div class="order-detail-title">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Delivery Details
+
+                </div>
+
+
+                <div class="order-detail-row">
+
+                    <span>Address</span>
+
+                    <strong id="modalAddress">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="order-detail-row">
+
+                    <span>City</span>
+
+                    <strong id="modalCity">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="order-detail-row">
+
+                    <span>Pincode</span>
+
+                    <strong id="modalPincode">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ORDER ITEMS -->
+
+        <div class="order-items-box">
+
+            <div class="order-detail-title">
+
+                <i class="fa-solid fa-utensils"></i>
+
+                Ordered Items
+
+            </div>
+
+
+            <div
+                class="modal-order-items"
+                id="modalOrderItems">
+
+                <!-- JS -->
+
+            </div>
+
+        </div>
+
+
+        <!-- PAYMENT SUMMARY -->
+
+        <div class="order-modal-grid">
+
+
+            <div class="order-detail-box">
+
+                <div class="order-detail-title">
+
+                    <i class="fa-regular fa-credit-card"></i>
+
+                    Payment
+
+                </div>
+
+
+                <div class="order-detail-row">
+
+                    <span>Method</span>
+
+                    <strong id="modalPaymentMethod">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="order-detail-row">
+
+                    <span>Payment Status</span>
+
+                    <strong id="modalPaymentStatus">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="order-detail-box order-bill-box">
+
+                <div class="order-detail-title">
+
+                    <i class="fa-solid fa-receipt"></i>
+
+                    Bill Summary
+
+                </div>
+
+
+                <div class="order-detail-row">
+
+                    <span>Subtotal</span>
+
+                    <strong>
+                        ₹<span id="modalSubtotal">0</span>
+                    </strong>
+
+                </div>
+
+
+                <div class="order-detail-row">
+
+                    <span>Delivery</span>
+
+                    <strong>
+                        ₹<span id="modalDelivery">0</span>
+                    </strong>
+
+                </div>
+
+
+                <div class="order-detail-row">
+
+                    <span>Tax</span>
+
+                    <strong>
+                        ₹<span id="modalTax">0</span>
+                    </strong>
+
+                </div>
+
+
+                <div class="order-detail-row order-grand-total">
+
+                    <span>Total</span>
+
+                    <strong>
+                        ₹<span id="modalGrandTotal">0</span>
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DATE -->
+
+        <div class="order-created-info">
+
+            <i class="fa-regular fa-clock"></i>
+
+            <span>
+                Order placed:
+                <strong id="modalCreatedAt">
+                    -
+                </strong>
+            </span>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        <div class="order-modal-actions">
+
+            <button
+                type="button"
+                class="order-secondary-btn"
+                id="closeOrderDetails">
+
+                Close
+
+            </button>
+
+
+            <button
+                type="button"
+                class="order-save-status"
+                id="saveOrderStatus">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Save Status
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    class="admin-toast"
+    id="adminToast">
+
+    <div class="admin-toast-icon">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+    </div>
+
+    <div>
+
+        <strong id="adminToastTitle">
+            Order Updated
+        </strong>
+
+        <span id="adminToastMessage">
+            Order status successfully updated.
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="../js/admin-orders.js"></script>
+
+</body>
+</html>

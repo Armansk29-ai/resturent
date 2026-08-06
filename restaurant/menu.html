@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Menu | Janata Restaurant</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/menu.css">
+
+</head>
+
+<body>
+
+
+<!-- ==========================================
+     NAVBAR
+=========================================== -->
+
+<header class="header scrolled" id="header">
+
+    <nav class="navbar container">
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <div class="logo-text">
+                <span>JANATA</span>
+                <small>Restaurant</small>
+            </div>
+
+        </a>
+
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="menu.html" class="active">Menu</a>
+            </li>
+
+            <li>
+                <a href="index.html#popular">Popular</a>
+            </li>
+
+            <li>
+                <a href="booking.html">Book Table</a>
+            </li>
+
+            <li>
+                <a href="contact.html">Contact</a>
+            </li>
+
+        </ul>
+
+
+        <div class="nav-actions">
+
+            <a href="login.html" class="nav-icon">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+
+            <a href="cart.html" class="nav-icon cart-icon">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                <span class="cart-count" id="cartCount">
+                    0
+                </span>
+
+            </a>
+
+
+            <a href="cart.html" class="order-nav-btn">
+
+                View Cart
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+
+<!-- ==========================================
+     MENU HERO
+=========================================== -->
+
+<section class="menu-hero">
+
+    <div class="menu-hero-glow"></div>
+
+    <div class="container menu-hero-content">
+
+        <span class="menu-small-title">
+            JANATA RESTAURANT
+        </span>
+
+        <h1>
+            Discover Our
+            <span>Menu.</span>
+        </h1>
+
+        <p>
+            From traditional Indian favourites to delicious
+            Chinese, Tandoori, Biryani, Pizza and much more.
+        </p>
+
+
+        <div class="menu-hero-info">
+
+            <div>
+                <i class="fa-solid fa-utensils"></i>
+                <span>150+ Dishes</span>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-motorcycle"></i>
+                <span>Home Delivery</span>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-clock"></i>
+                <span>11 AM - 11 PM</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     SEARCH
+=========================================== -->
+
+<section class="menu-controls">
+
+    <div class="container">
+
+        <div class="menu-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="menuSearch"
+                placeholder="Search chicken, biryani, pizza..."
+                autocomplete="off"
+            >
+
+            <button id="clearSearch">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <!-- Categories -->
+
+        <div class="category-filter" id="categoryFilter">
+
+            <button class="filter-btn active" data-category="all">
+                <i class="fa-solid fa-border-all"></i>
+                All
+            </button>
+
+            <button class="filter-btn" data-category="biryani">
+                🍚 Biryani
+            </button>
+
+            <button class="filter-btn" data-category="chicken">
+                🍗 Chicken
+            </button>
+
+            <button class="filter-btn" data-category="mutton">
+                🥩 Mutton
+            </button>
+
+            <button class="filter-btn" data-category="fish">
+                🐟 Fish
+            </button>
+
+            <button class="filter-btn" data-category="veg">
+                🥬 Veg
+            </button>
+
+            <button class="filter-btn" data-category="tandoori">
+                🔥 Tandoori
+            </button>
+
+            <button class="filter-btn" data-category="chinese">
+                🥡 Chinese
+            </button>
+
+            <button class="filter-btn" data-category="pizza">
+                🍕 Pizza
+            </button>
+
+            <button class="filter-btn" data-category="roll">
+                🌯 Roll
+            </button>
+
+            <button class="filter-btn" data-category="soup">
+                🍲 Soup
+            </button>
+
+            <button class="filter-btn" data-category="bread">
+                🫓 Bread
+            </button>
+
+            <button class="filter-btn" data-category="rice">
+                🍚 Rice
+            </button>
+
+            <button class="filter-btn" data-category="egg">
+                🥚 Egg
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     MENU
+=========================================== -->
+
+<main class="menu-section">
+
+    <div class="container">
+
+
+        <!-- Menu Header -->
+
+        <div class="menu-result-header">
+
+            <div>
+
+                <span>OUR DISHES</span>
+
+                <h2 id="menuTitle">
+                    All Menu Items
+                </h2>
+
+            </div>
+
+
+            <div class="menu-result-count">
+
+                <span id="itemCount">0</span>
+                dishes found
+
+            </div>
+
+        </div>
+
+
+        <!-- ITEMS GENERATED BY JS -->
+
+        <div class="menu-items-grid" id="menuItems">
+
+        </div>
+
+
+        <!-- No Result -->
+
+        <div class="no-results" id="noResults">
+
+            <div class="no-result-icon">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </div>
+
+            <h2>No dishes found</h2>
+
+            <p>
+                Try searching for something else.
+            </p>
+
+            <button id="resetMenu">
+                Show All Dishes
+            </button>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- ==========================================
+     CART BAR
+=========================================== -->
+
+<div class="menu-cart-bar" id="menuCartBar">
+
+    <div class="cart-bar-info">
+
+        <div class="cart-bar-icon">
+
+            <i class="fa-solid fa-bag-shopping"></i>
+
+            <span id="bottomCartCount">
+                0
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <small>Your Order</small>
+
+            <strong id="bottomCartTotal">
+                ₹0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <a href="cart.html">
+
+        View Cart
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </a>
+
+</div>
+
+
+<!-- ==========================================
+     TOAST
+=========================================== -->
+
+<div class="toast" id="toast">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <div>
+
+        <strong>Added to cart!</strong>
+
+        <span id="toastProduct"></span>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     FOOTER
+=========================================== -->
+
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+
+        <div class="footer-about">
+
+            <a href="index.html" class="logo footer-logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+
+                <div class="logo-text">
+                    <span>JANATA</span>
+                    <small>Restaurant</small>
+                </div>
+
+            </a>
+
+
+            <p>
+                Delicious food prepared fresh and delivered
+                directly to your doorstep.
+            </p>
+
+
+            <div class="social-links">
+
+                <a href="#">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Restaurant</h3>
+
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="booking.html">Book Table</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>My Account</h3>
+
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="profile.html">Profile</a>
+            <a href="cart.html">Cart</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Opening Hours</h3>
+
+            <p>Monday - Sunday</p>
+
+            <strong>
+                11:00 AM - 11:00 PM
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <div class="container">
+
+            <p>
+                © <span id="currentYear"></span>
+                Janata Restaurant. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ==========================================
+     JAVASCRIPT
+=========================================== -->
+
+<script src="../js/menu.js"></script>
+
+</body>
+
+</html>

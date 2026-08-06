@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Janata Restaurant</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="../css/profile.css">
+
+</head>
+
+<body>
+
+<div class="profile-page">
+
+    <!-- Sidebar -->
+
+    <aside class="profile-sidebar">
+
+        <div class="profile-user">
+
+            <img
+                id="profileImage"
+                src="../images/user.png"
+                alt="Profile">
+
+            <h2 id="profileName">
+                Loading...
+            </h2>
+
+            <span id="profileEmail">
+                Loading...
+            </span>
+
+        </div>
+
+        <nav>
+
+            <a href="profile.html" class="active">
+
+                <i class="fa-solid fa-user"></i>
+
+                My Profile
+
+            </a>
+
+            <a href="my-orders.html">
+
+                <i class="fa-solid fa-box"></i>
+
+                My Orders
+
+            </a>
+
+            <a href="my-bookings.html">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                My Bookings
+
+            </a>
+
+            <a href="wishlist.html">
+
+                <i class="fa-solid fa-heart"></i>
+
+                Wishlist
+
+            </a>
+
+            <a href="invoice.html">
+
+                <i class="fa-solid fa-file-invoice"></i>
+
+                My Invoices
+
+            </a>
+
+            <a href="#" id="logoutBtn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- Main -->
+
+    <main class="profile-main">
+
+        <div class="page-title">
+
+            <h1>Customer Profile</h1>
+
+            <p>
+
+                Manage your personal information.
+
+            </p>
+
+        </div>
+
+
+        <!-- Card -->
+
+        <div class="profile-card">
+
+            <div class="card-header">
+
+                <h2>Personal Information</h2>
+
+                <button id="editProfile">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    Edit
+
+                </button>
+
+            </div>
+
+
+            <div class="profile-grid">
+
+                <div class="profile-item">
+
+                    <label>Full Name</label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        readonly>
+
+                </div>
+
+
+                <div class="profile-item">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        readonly>
+
+                </div>
+
+
+                <div class="profile-item">
+
+                    <label>Phone</label>
+
+                    <input
+                        type="text"
+                        id="phone"
+                        readonly>
+
+                </div>
+
+
+                <div class="profile-item">
+
+                    <label>Date of Birth</label>
+
+                    <input
+                        type="date"
+                        id="dob"
+                        readonly>
+
+                </div>
+
+
+                <div class="profile-item">
+
+                    <label>Gender</label>
+
+                    <input
+                        type="text"
+                        id="gender"
+                        readonly>
+
+                </div>
+
+
+                <div class="profile-item">
+
+                    <label>State</label>
+
+                    <input
+                        type="text"
+                        id="state"
+                        readonly>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-item address">
+
+                <label>Address</label>
+
+                <textarea
+                    id="address"
+                    rows="4"
+                    readonly></textarea>
+
+            </div>
+
+
+            <div class="save-box">
+
+                <button id="saveProfile">
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Quick Stats -->
+
+        <div class="profile-stats">
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-box"></i>
+
+                <h3 id="orderCount">
+
+                    0
+
+                </h3>
+
+                <p>Orders</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                <h3 id="bookingCount">
+
+                    0
+
+                </h3>
+
+                <p>Bookings</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-heart"></i>
+
+                <h3 id="wishlistCount">
+
+                    0
+
+                </h3>
+
+                <p>Wishlist</p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/profile.js"></script>
+
+</body>
+</html>

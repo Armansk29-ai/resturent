@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book a Table | Janata Restaurant</title>
+
+    <meta name="description"
+          content="Reserve your table online at Janata Restaurant.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/booking.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="header scrolled" id="header">
+
+    <nav class="navbar container">
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <div class="logo-text">
+                <span>JANATA</span>
+                <small>Restaurant</small>
+            </div>
+
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="menu.html">Menu</a>
+            </li>
+
+            <li>
+                <a href="booking.html" class="active">
+                    Book Table
+                </a>
+            </li>
+
+            <li>
+                <a href="contact.html">Contact</a>
+            </li>
+
+        </ul>
+
+        <div class="nav-actions">
+
+            <a href="profile.html" class="nav-icon">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+            <a href="cart.html"
+               class="nav-icon cart-icon">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                <span class="cart-count"
+                      id="cartCount">
+                    0
+                </span>
+
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<div class="mobile-overlay"
+     id="mobileOverlay">
+</div>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="booking-hero">
+
+    <div class="booking-glow glow-one"></div>
+    <div class="booking-glow glow-two"></div>
+
+    <div class="container booking-hero-content">
+
+        <span class="booking-eyebrow">
+            RESERVATION
+        </span>
+
+        <h1>
+            Reserve Your
+            <span>Perfect Table</span>
+        </h1>
+
+        <p>
+            Great food tastes even better when shared.
+            Reserve your table at Janata Restaurant.
+        </p>
+
+        <div class="booking-features">
+
+            <div>
+                <i class="fa-solid fa-circle-check"></i>
+                Instant Booking
+            </div>
+
+            <div>
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure Reservation
+            </div>
+
+            <div>
+                <i class="fa-regular fa-clock"></i>
+                Open Daily
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= BOOKING ================= -->
+
+<main class="booking-section">
+
+    <div class="container booking-layout">
+
+
+        <!-- LEFT -->
+
+        <section class="booking-card">
+
+            <div class="booking-card-heading">
+
+                <span>
+                    BOOK YOUR TABLE
+                </span>
+
+                <h2>
+                    Reservation Details
+                </h2>
+
+                <p>
+                    Fill in the details below and we'll
+                    reserve your table.
+                </p>
+
+            </div>
+
+
+            <form id="bookingForm"
+                  class="booking-form"
+                  novalidate>
+
+
+                <!-- DATE + TIME -->
+
+                <div class="booking-form-row">
+
+                    <div class="booking-form-group">
+
+                        <label for="bookingDate">
+                            <i class="fa-regular fa-calendar"></i>
+                            Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="bookingDate"
+                            required
+                        >
+
+                        <small class="booking-error"
+                               id="bookingDateError">
+                        </small>
+
+                    </div>
+
+
+                    <div class="booking-form-group">
+
+                        <label for="bookingTime">
+                            <i class="fa-regular fa-clock"></i>
+                            Time
+                        </label>
+
+                        <select id="bookingTime" required>
+
+                            <option value="">
+                                Select time
+                            </option>
+
+                            <option value="11:00 AM">
+                                11:00 AM
+                            </option>
+
+                            <option value="11:30 AM">
+                                11:30 AM
+                            </option>
+
+                            <option value="12:00 PM">
+                                12:00 PM
+                            </option>
+
+                            <option value="12:30 PM">
+                                12:30 PM
+                            </option>
+
+                            <option value="01:00 PM">
+                                01:00 PM
+                            </option>
+
+                            <option value="01:30 PM">
+                                01:30 PM
+                            </option>
+
+                            <option value="02:00 PM">
+                                02:00 PM
+                            </option>
+
+                            <option value="06:00 PM">
+                                06:00 PM
+                            </option>
+
+                            <option value="06:30 PM">
+                                06:30 PM
+                            </option>
+
+                            <option value="07:00 PM">
+                                07:00 PM
+                            </option>
+
+                            <option value="07:30 PM">
+                                07:30 PM
+                            </option>
+
+                            <option value="08:00 PM">
+                                08:00 PM
+                            </option>
+
+                            <option value="08:30 PM">
+                                08:30 PM
+                            </option>
+
+                            <option value="09:00 PM">
+                                09:00 PM
+                            </option>
+
+                            <option value="09:30 PM">
+                                09:30 PM
+                            </option>
+
+                            <option value="10:00 PM">
+                                10:00 PM
+                            </option>
+
+                        </select>
+
+                        <small class="booking-error"
+                               id="bookingTimeError">
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GUESTS -->
+
+                <div class="booking-form-group">
+
+                    <label>
+                        <i class="fa-solid fa-users"></i>
+                        Number of Guests
+                    </label>
+
+                    <div class="guest-selector">
+
+                        <button
+                            type="button"
+                            id="guestMinus">
+
+                            <i class="fa-solid fa-minus"></i>
+
+                        </button>
+
+                        <div>
+
+                            <strong id="guestCount">
+                                2
+                            </strong>
+
+                            <span>
+                                Guests
+                            </span>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            id="guestPlus">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                        </button>
+
+                    </div>
+
+                    <input
+                        type="hidden"
+                        id="bookingGuests"
+                        value="2"
+                    >
+
+                </div>
+
+
+                <!-- NAME -->
+
+                <div class="booking-form-group">
+
+                    <label for="bookingName">
+                        <i class="fa-regular fa-user"></i>
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="bookingName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                    >
+
+                    <small class="booking-error"
+                           id="bookingNameError">
+                    </small>
+
+                </div>
+
+
+                <!-- PHONE / EMAIL -->
+
+                <div class="booking-form-row">
+
+                    <div class="booking-form-group">
+
+                        <label for="bookingPhone">
+                            <i class="fa-solid fa-phone"></i>
+                            Mobile Number
+                        </label>
+
+                        <div class="booking-phone-input">
+
+                            <span>+91</span>
+
+                            <input
+                                type="tel"
+                                id="bookingPhone"
+                                placeholder="9876543210"
+                                maxlength="10"
+                            >
+
+                        </div>
+
+                        <small class="booking-error"
+                               id="bookingPhoneError">
+                        </small>
+
+                    </div>
+
+
+                    <div class="booking-form-group">
+
+                        <label for="bookingEmail">
+                            <i class="fa-regular fa-envelope"></i>
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="bookingEmail"
+                            placeholder="example@gmail.com"
+                        >
+
+                        <small class="booking-error"
+                               id="bookingEmailError">
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OCCASION -->
+
+                <div class="booking-form-group">
+
+                    <label for="bookingOccasion">
+                        <i class="fa-solid fa-champagne-glasses"></i>
+                        Occasion
+                    </label>
+
+                    <select id="bookingOccasion">
+
+                        <option value="Regular Dining">
+                            Regular Dining
+                        </option>
+
+                        <option value="Birthday">
+                            Birthday
+                        </option>
+
+                        <option value="Anniversary">
+                            Anniversary
+                        </option>
+
+                        <option value="Family Dinner">
+                            Family Dinner
+                        </option>
+
+                        <option value="Business Meeting">
+                            Business Meeting
+                        </option>
+
+                        <option value="Date">
+                            Date
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- REQUEST -->
+
+                <div class="booking-form-group">
+
+                    <label for="bookingRequest">
+
+                        <i class="fa-regular fa-message"></i>
+
+                        Special Request
+
+                        <span>
+                            Optional
+                        </span>
+
+                    </label>
+
+                    <textarea
+                        id="bookingRequest"
+                        maxlength="250"
+                        placeholder="Birthday decoration, window seat, special requirements..."
+                    ></textarea>
+
+                    <div class="booking-character">
+
+                        <span id="requestCount">
+                            0
+                        </span>/250
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="confirm-booking-btn"
+                    id="confirmBookingBtn">
+
+                    <span>
+                        Confirm Reservation
+                    </span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+
+                <div class="booking-security">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    Your reservation information is secure.
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- RIGHT -->
+
+        <aside class="booking-sidebar">
+
+
+            <!-- RESTAURANT INFO -->
+
+            <div class="booking-side-card">
+
+                <span class="side-eyebrow">
+                    JANATA RESTAURANT
+                </span>
+
+                <h3>
+                    Dining Information
+                </h3>
+
+
+                <div class="booking-info-item">
+
+                    <div class="booking-info-icon">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <span>Opening Hours</span>
+                        <strong>
+                            11:00 AM - 11:00 PM
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="booking-info-item">
+
+                    <div class="booking-info-icon">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+
+                    <div>
+                        <span>Open</span>
+                        <strong>
+                            Monday - Sunday
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="booking-info-item">
+
+                    <div class="booking-info-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+                        <span>Location</span>
+                        <strong>
+                            Janata Restaurant
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BENEFITS -->
+
+            <div class="booking-side-card">
+
+                <span class="side-eyebrow">
+                    WHY RESERVE?
+                </span>
+
+                <h3>
+                    Your Table, Ready For You
+                </h3>
+
+
+                <div class="booking-benefit">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    <div>
+                        <strong>
+                            No Waiting
+                        </strong>
+
+                        <p>
+                            Your table will be reserved
+                            before you arrive.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="booking-benefit">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    <div>
+                        <strong>
+                            Special Occasions
+                        </strong>
+
+                        <p>
+                            Tell us about your celebration
+                            in advance.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="booking-benefit">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    <div>
+                        <strong>
+                            Instant Confirmation
+                        </strong>
+
+                        <p>
+                            Receive your unique booking ID
+                            instantly.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<!-- ================= SUCCESS MODAL ================= -->
+
+<div class="booking-modal"
+     id="bookingSuccessModal">
+
+    <div class="booking-modal-overlay"></div>
+
+    <div class="booking-modal-content">
+
+        <div class="booking-success-icon">
+
+            <i class="fa-solid fa-check"></i>
+
+        </div>
+
+        <span class="booking-modal-eyebrow">
+            RESERVATION CONFIRMED
+        </span>
+
+        <h2>
+            Your Table Is Reserved!
+        </h2>
+
+        <p>
+            We look forward to welcoming you
+            at Janata Restaurant.
+        </p>
+
+
+        <div class="booking-id-box">
+
+            <span>
+                Booking ID
+            </span>
+
+            <strong id="successBookingId">
+                JNT-BK-000000
+            </strong>
+
+        </div>
+
+
+        <div class="booking-success-details">
+
+            <div>
+
+                <i class="fa-regular fa-calendar"></i>
+
+                <span>Date</span>
+
+                <strong id="successDate">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <i class="fa-regular fa-clock"></i>
+
+                <span>Time</span>
+
+                <strong id="successTime">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <i class="fa-solid fa-users"></i>
+
+                <span>Guests</span>
+
+                <strong id="successGuests">
+                    -
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="button"
+            id="closeBookingModal"
+            class="booking-modal-btn">
+
+            Done
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+        <div class="footer-about">
+
+            <a href="index.html"
+               class="logo footer-logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+
+                <div class="logo-text">
+                    <span>JANATA</span>
+                    <small>Restaurant</small>
+                </div>
+
+            </a>
+
+            <p>
+                Fresh food, authentic flavours and
+                memorable dining experiences.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Restaurant</h3>
+
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="booking.html">Book Table</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>My Account</h3>
+
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="profile.html">Profile</a>
+            <a href="cart.html">Cart</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Opening Hours</h3>
+
+            <p>Monday - Sunday</p>
+
+            <strong>
+                11:00 AM - 11:00 PM
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <div class="container">
+
+            <p>
+                © <span id="currentYear"></span>
+                Janata Restaurant.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- JS -->
+<script src="../js/booking.js"></script>
+
+</body>
+</html>

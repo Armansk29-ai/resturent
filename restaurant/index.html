@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Janata Restaurant | Taste That Feels Like Home</title>
+
+    <meta name="description"
+          content="Order delicious food online from Janata Restaurant. Explore Biryani, Chicken, Mutton, Fish, Pizza and more.">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Responsive -->
+    <!-- <link rel="stylesheet" href="css/responsive.css"> -->
+</head>
+
+<body>
+
+<!-- ========================================
+     LOADING SCREEN
+========================================= -->
+
+<div class="loader" id="loader">
+
+    <div class="loader-content">
+
+        <div class="loader-icon">
+            <i class="fa-solid fa-utensils"></i>
+        </div>
+
+        <h2>JANATA</h2>
+
+        <p>Preparing something delicious...</p>
+
+        <div class="loading-line">
+            <span></span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     NAVBAR
+========================================= -->
+
+<header class="header" id="header">
+
+    <nav class="navbar container">
+
+        <!-- Logo -->
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <div class="logo-text">
+                <span>JANATA</span>
+                <small>Restaurant</small>
+            </div>
+
+        </a>
+
+
+        <!-- Navigation -->
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="index.html" class="active">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="menu.html">
+                    Menu
+                </a>
+            </li>
+
+            <li>
+                <a href="#popular">
+                    Popular
+                </a>
+            </li>
+
+            <li>
+                <a href="booking.html">
+                    Book Table
+                </a>
+            </li>
+
+            <li>
+                <a href="contact.html">
+                    Contact
+                </a>
+            </li>
+
+        </ul>
+
+
+        <!-- Right Side -->
+
+        <div class="nav-actions">
+
+            <!-- Search -->
+
+            <button class="nav-icon search-btn"
+                    aria-label="Search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+
+
+            <!-- Profile -->
+
+            <a href="login.html"
+               class="nav-icon"
+               aria-label="Login">
+
+                <i class="fa-regular fa-user"></i>
+
+            </a>
+
+
+            <!-- Cart -->
+
+            <a href="cart.html"
+               class="nav-icon cart-icon"
+               aria-label="Cart">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                <span class="cart-count" id="cartCount">
+                    0
+                </span>
+
+            </a>
+
+
+            <!-- Order -->
+
+            <a href="menu.html"
+               class="order-nav-btn">
+
+                Order Now
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+
+            <!-- Mobile Menu -->
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open menu">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- ========================================
+     MOBILE MENU OVERLAY
+========================================= -->
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+
+<!-- ========================================
+     HERO SECTION
+========================================= -->
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <!-- Decorative Glow -->
+
+    <div class="hero-glow glow-one"></div>
+    <div class="hero-glow glow-two"></div>
+
+
+    <div class="container hero-container">
+
+        <div class="hero-content reveal">
+
+            <div class="hero-badge">
+
+                <span class="badge-dot"></span>
+
+                Authentic Taste • Fresh Everyday
+
+            </div>
+
+
+            <h1>
+
+                Where Every Bite
+
+                <span>
+                    Tells a Story.
+                </span>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                From aromatic biryani to sizzling kebabs,
+                experience flavours prepared with fresh
+                ingredients, authentic spices and lots of love.
+
+            </p>
+
+
+            <!-- Buttons -->
+
+            <div class="hero-buttons">
+
+                <a href="menu.html"
+                   class="primary-btn">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    Order Online
+
+                </a>
+
+
+                <a href="booking.html"
+                   class="secondary-btn">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    Book a Table
+
+                </a>
+
+            </div>
+
+
+            <!-- Stats -->
+
+            <div class="hero-stats">
+
+                <div class="stat">
+
+                    <strong>150+</strong>
+
+                    <span>
+                        Delicious Dishes
+                    </span>
+
+                </div>
+
+
+                <div class="stat-divider"></div>
+
+
+                <div class="stat">
+
+                    <strong>4.8</strong>
+
+                    <span>
+                        <i class="fa-solid fa-star"></i>
+                        Customer Rating
+                    </span>
+
+                </div>
+
+
+                <div class="stat-divider"></div>
+
+
+                <div class="stat">
+
+                    <strong>30-45</strong>
+
+                    <span>
+                        Min Delivery
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Scroll -->
+
+    <a href="#categories"
+       class="scroll-down">
+
+        <span>Scroll</span>
+
+        <i class="fa-solid fa-arrow-down"></i>
+
+    </a>
+
+</section>
+
+
+<!-- ========================================
+     FOOD CATEGORIES
+========================================= -->
+
+<section class="categories section"
+         id="categories">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div>
+
+                <span class="section-tag">
+                    EXPLORE OUR MENU
+                </span>
+
+                <h2>
+                    What are you craving?
+                </h2>
+
+            </div>
+
+
+            <a href="menu.html"
+               class="view-all">
+
+                View Full Menu
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+
+        <div class="category-grid">
+
+            <a href="menu.html?category=biryani"
+               class="category-card reveal">
+
+                <div class="category-image">
+                    <i class="fa-solid fa-bowl-rice"></i>
+                </div>
+
+                <h3>Biryani</h3>
+
+                <span>
+                    Aromatic & Delicious
+                </span>
+
+            </a>
+
+
+            <a href="menu.html?category=chicken"
+               class="category-card reveal">
+
+                <div class="category-image">
+                    <i class="fa-solid fa-drumstick-bite"></i>
+                </div>
+
+                <h3>Chicken</h3>
+
+                <span>
+                    Indian Favourites
+                </span>
+
+            </a>
+
+
+            <a href="menu.html?category=mutton"
+               class="category-card reveal">
+
+                <div class="category-image">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+
+                <h3>Mutton</h3>
+
+                <span>
+                    Rich & Flavourful
+                </span>
+
+            </a>
+
+
+            <a href="menu.html?category=fish"
+               class="category-card reveal">
+
+                <div class="category-image">
+                    <i class="fa-solid fa-fish"></i>
+                </div>
+
+                <h3>Fish</h3>
+
+                <span>
+                    Freshly Prepared
+                </span>
+
+            </a>
+
+
+            <a href="menu.html?category=pizza"
+               class="category-card reveal">
+
+                <div class="category-image">
+                    <i class="fa-solid fa-pizza-slice"></i>
+                </div>
+
+                <h3>Pizza</h3>
+
+                <span>
+                    Hot & Cheesy
+                </span>
+
+            </a>
+
+
+            <a href="menu.html?category=veg"
+               class="category-card reveal">
+
+                <div class="category-image">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+
+                <h3>Vegetarian</h3>
+
+                <span>
+                    Fresh & Healthy
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================
+     POPULAR DISHES
+========================================= -->
+
+<section class="popular section"
+         id="popular">
+
+    <div class="container">
+
+        <div class="section-heading center reveal">
+
+            <span class="section-tag">
+                CUSTOMER FAVOURITES
+            </span>
+
+            <h2>
+                Our Most Loved Dishes
+            </h2>
+
+            <p>
+                Handpicked favourites loved by our customers.
+            </p>
+
+        </div>
+
+
+        <div class="food-grid">
+
+
+            <!-- Food 1 -->
+
+            <article class="food-card reveal">
+
+                <div class="food-image">
+
+                    <div class="food-placeholder">
+                        <i class="fa-solid fa-bowl-rice"></i>
+                    </div>
+
+                    <span class="food-badge">
+                        Bestseller
+                    </span>
+
+                </div>
+
+
+                <div class="food-info">
+
+                    <div class="food-rating">
+
+                        <i class="fa-solid fa-star"></i>
+
+                        4.9
+
+                    </div>
+
+
+                    <h3>
+                        Special Chicken Dum Biryani
+                    </h3>
+
+
+                    <p>
+                        Aromatic basmati rice with tender chicken
+                        and signature spices.
+                    </p>
+
+
+                    <div class="food-bottom">
+
+                        <div class="price">
+
+                            <span>₹</span>
+
+                            180
+
+                        </div>
+
+
+                        <button class="add-cart-btn"
+                                data-name="Special Chicken Dum Biryani"
+                                data-price="180">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Add
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Food 2 -->
+
+            <article class="food-card reveal">
+
+                <div class="food-image">
+
+                    <div class="food-placeholder">
+                        <i class="fa-solid fa-drumstick-bite"></i>
+                    </div>
+
+                    <span class="food-badge">
+                        Popular
+                    </span>
+
+                </div>
+
+
+                <div class="food-info">
+
+                    <div class="food-rating">
+
+                        <i class="fa-solid fa-star"></i>
+
+                        4.8
+
+                    </div>
+
+
+                    <h3>
+                        Chicken Tandoori Kabab
+                    </h3>
+
+
+                    <p>
+                        Juicy chicken marinated with spices and
+                        cooked perfectly in the tandoor.
+                    </p>
+
+
+                    <div class="food-bottom">
+
+                        <div class="price">
+
+                            <span>₹</span>
+
+                            450
+
+                        </div>
+
+
+                        <button class="add-cart-btn"
+                                data-name="Chicken Tandoori Kabab"
+                                data-price="450">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Add
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Food 3 -->
+
+            <article class="food-card reveal">
+
+                <div class="food-image">
+
+                    <div class="food-placeholder">
+                        <i class="fa-solid fa-pizza-slice"></i>
+                    </div>
+
+                    <span class="food-badge">
+                        Special
+                    </span>
+
+                </div>
+
+
+                <div class="food-info">
+
+                    <div class="food-rating">
+
+                        <i class="fa-solid fa-star"></i>
+
+                        4.7
+
+                    </div>
+
+
+                    <h3>
+                        Janata Special Pizza
+                    </h3>
+
+
+                    <p>
+                        Loaded signature pizza topped with
+                        premium ingredients and cheese.
+                    </p>
+
+
+                    <div class="food-bottom">
+
+                        <div class="price">
+
+                            <span>₹</span>
+
+                            380
+
+                        </div>
+
+
+                        <button class="add-cart-btn"
+                                data-name="Janata Special Pizza"
+                                data-price="380">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Add
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Food 4 -->
+
+            <article class="food-card reveal">
+
+                <div class="food-image">
+
+                    <div class="food-placeholder">
+                        <i class="fa-solid fa-fish"></i>
+                    </div>
+
+                    <span class="food-badge">
+                        Chef's Choice
+                    </span>
+
+                </div>
+
+
+                <div class="food-info">
+
+                    <div class="food-rating">
+
+                        <i class="fa-solid fa-star"></i>
+
+                        4.8
+
+                    </div>
+
+
+                    <h3>
+                        Fish Kabiraji
+                    </h3>
+
+
+                    <p>
+                        Crispy fish delicacy prepared with our
+                        special house seasoning.
+                    </p>
+
+
+                    <div class="food-bottom">
+
+                        <div class="price">
+
+                            <span>₹</span>
+
+                            150
+
+                        </div>
+
+
+                        <button class="add-cart-btn"
+                                data-name="Fish Kabiraji"
+                                data-price="150">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Add
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <div class="menu-center reveal">
+
+            <a href="menu.html"
+               class="primary-btn">
+
+                Explore Full Menu
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================
+     WHY CHOOSE US
+========================================= -->
+
+<section class="why-us section">
+
+    <div class="container">
+
+        <div class="section-heading center reveal">
+
+            <span class="section-tag">
+                WHY JANATA
+            </span>
+
+            <h2>
+                Good Food. Great Experience.
+            </h2>
+
+        </div>
+
+
+        <div class="features-grid">
+
+
+            <div class="feature reveal">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+
+                <h3>Fresh Ingredients</h3>
+
+                <p>
+                    Quality ingredients selected carefully
+                    for every dish we prepare.
+                </p>
+
+            </div>
+
+
+            <div class="feature reveal">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-kitchen-set"></i>
+                </div>
+
+                <h3>Expert Chefs</h3>
+
+                <p>
+                    Authentic recipes prepared by experienced
+                    chefs with passion.
+                </p>
+
+            </div>
+
+
+            <div class="feature reveal">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-motorcycle"></i>
+                </div>
+
+                <h3>Fast Delivery</h3>
+
+                <p>
+                    Your favourite dishes delivered hot
+                    and fresh to your doorstep.
+                </p>
+
+            </div>
+
+
+            <div class="feature reveal">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <h3>Secure Payment</h3>
+
+                <p>
+                    Convenient and secure online payment
+                    options for every order.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================
+     BOOKING CTA
+========================================= -->
+
+<section class="booking-cta">
+
+    <div class="booking-overlay"></div>
+
+    <div class="container booking-content reveal">
+
+        <span class="section-tag light">
+            RESERVATIONS
+        </span>
+
+        <h2>
+            Planning Something Special?
+        </h2>
+
+        <p>
+            Reserve your table and enjoy a memorable
+            dining experience with your family and friends.
+        </p>
+
+        <a href="booking.html"
+           class="primary-btn">
+
+            <i class="fa-regular fa-calendar-check"></i>
+
+            Reserve a Table
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================
+     FOOTER
+========================================= -->
+
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+
+        <!-- Restaurant -->
+
+        <div class="footer-about">
+
+            <a href="index.html"
+               class="logo footer-logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+
+                <div class="logo-text">
+                    <span>JANATA</span>
+                    <small>Restaurant</small>
+                </div>
+
+            </a>
+
+
+            <p>
+                Authentic flavours, fresh ingredients and
+                memorable dining experiences.
+            </p>
+
+
+            <div class="social-links">
+
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Links -->
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+
+            <a href="menu.html">Our Menu</a>
+
+            <a href="booking.html">Book Table</a>
+
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+
+        <!-- Account -->
+
+        <div class="footer-column">
+
+            <h3>My Account</h3>
+
+            <a href="login.html">Login</a>
+
+            <a href="register.html">Register</a>
+
+            <a href="profile.html">My Profile</a>
+
+            <a href="cart.html">My Cart</a>
+
+        </div>
+
+
+        <!-- Opening -->
+
+        <div class="footer-column">
+
+            <h3>Opening Hours</h3>
+
+            <p>
+                Monday - Sunday
+            </p>
+
+            <strong>
+                11:00 AM - 11:00 PM
+            </strong>
+
+            <a href="contact.html"
+               class="footer-contact">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                Get Directions
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <div class="container">
+
+            <p>
+                © <span id="currentYear"></span>
+                Janata Restaurant. All Rights Reserved.
+            </p>
+
+            <div>
+
+                <a href="#">
+                    Privacy Policy
+                </a>
+
+                <a href="#">
+                    Terms & Conditions
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+</main>
+
+
+<!-- ========================================
+     FLOATING CART
+========================================= -->
+
+<a href="cart.html"
+   class="floating-cart">
+
+    <i class="fa-solid fa-bag-shopping"></i>
+
+    <span id="floatingCartCount">
+        0
+    </span>
+
+</a>
+
+
+<!-- ========================================
+     TOAST
+========================================= -->
+
+<div class="toast"
+     id="toast">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <div>
+        <strong>Added to cart!</strong>
+        <span id="toastProduct"></span>
+    </div>
+
+</div>
+
+
+<!-- JS -->
+
+<script src="../js/main.js"></script>
+</body>
+</html>

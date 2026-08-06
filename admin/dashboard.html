@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Janata Restaurant</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet"
+          href="../css/admin.css">
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     MOBILE OVERLAY
+===================================================== -->
+
+<div class="admin-overlay"
+     id="adminOverlay">
+</div>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="admin-sidebar"
+       id="adminSidebar">
+
+
+    <!-- LOGO -->
+
+    <div class="admin-logo">
+
+        <div class="admin-logo-icon">
+
+            <i class="fa-solid fa-utensils"></i>
+
+        </div>
+
+
+        <div class="admin-logo-text">
+
+            <strong>
+                JANATA
+            </strong>
+
+            <span>
+                RESTAURANT
+            </span>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="sidebar-close"
+            id="sidebarClose">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- ADMIN LABEL -->
+
+    <div class="admin-panel-label">
+
+        <span>
+            ADMIN PANEL
+        </span>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="admin-nav">
+
+
+        <a href="dashboard.html"
+           class="admin-nav-link active">
+
+            <div class="admin-nav-icon">
+
+                <i class="fa-solid fa-border-all"></i>
+
+            </div>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <a href="orders.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+            </div>
+
+            <span>
+                Orders
+            </span>
+
+            <span
+                class="admin-nav-badge"
+                id="sidebarOrderCount">
+
+                0
+
+            </span>
+
+        </a>
+
+
+        <a href="bookings.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+
+                <i class="fa-regular fa-calendar-check"></i>
+
+            </div>
+
+            <span>
+                Bookings
+            </span>
+
+            <span
+                class="admin-nav-badge"
+                id="sidebarBookingCount">
+
+                0
+
+            </span>
+
+        </a>
+
+
+        <a href="menu.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+
+                <i class="fa-solid fa-utensils"></i>
+
+            </div>
+
+            <span>
+                Menu Management
+            </span>
+
+        </a>
+
+
+        <a href="customers.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+            <span>
+                Customers
+            </span>
+
+        </a>
+
+<a href="messages.html" class="admin-nav-link">
+
+    <div class="admin-nav-icon">
+        <i class="fa-solid fa-envelope"></i>
+    </div>
+
+    <span>Messages</span>
+
+    <span class="admin-nav-badge" id="sidebarMessageCount">
+        0
+    </span>
+
+</a>
+        <div class="admin-nav-divider"></div>
+
+
+        <a href="../restaurant/index.html"
+           class="admin-nav-link">
+
+            <div class="admin-nav-icon">
+
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+            </div>
+
+            <span>
+                View Website
+            </span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="admin-sidebar-bottom">
+
+        <div class="admin-profile-mini">
+
+            <div class="admin-avatar">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+
+            <div class="admin-profile-mini-info">
+
+                <strong>
+                    Restaurant Admin
+                </strong>
+
+                <span>
+                    Administrator
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="admin-main">
+
+
+    <!-- =================================================
+         TOPBAR
+    ================================================== -->
+
+    <header class="admin-topbar">
+
+
+        <div class="admin-topbar-left">
+
+            <button
+                type="button"
+                class="admin-menu-button"
+                id="adminMenuButton">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+
+            <div>
+
+                <span class="admin-page-eyebrow">
+                    ADMIN PANEL
+                </span>
+
+                <h1>
+                    Dashboard
+                </h1>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-topbar-right">
+
+
+            <!-- WEBSITE -->
+
+            <a href="../restaurant/index.html"
+               target="_blank"
+               class="admin-top-action">
+
+                <i class="fa-solid fa-globe"></i>
+
+                <span>
+                    Website
+                </span>
+
+            </a>
+
+
+            <!-- REFRESH -->
+
+            <button
+                type="button"
+                class="admin-icon-button"
+                id="refreshDashboard"
+                title="Refresh Dashboard">
+
+                <i class="fa-solid fa-rotate"></i>
+
+            </button>
+
+
+            <!-- NOTIFICATION -->
+
+            <button
+                type="button"
+                class="admin-icon-button admin-notification"
+                id="adminNotification">
+
+                <i class="fa-regular fa-bell"></i>
+
+                <span
+                    class="notification-dot"
+                    id="notificationDot">
+                </span>
+
+            </button>
+
+
+            <!-- PROFILE -->
+
+            <div class="admin-top-profile">
+
+                <div class="admin-avatar">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <span>
+                        Janata Restaurant
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+         CONTENT
+    ================================================== -->
+
+    <main class="admin-content">
+
+
+        <!-- =============================================
+             WELCOME
+        ============================================== -->
+
+        <section class="admin-welcome">
+
+
+            <div>
+
+                <span class="admin-welcome-small">
+                    OVERVIEW
+                </span>
+
+                <h2>
+                    Welcome Back,
+                    <span>Admin.</span>
+                </h2>
+
+                <p>
+                    Here's what's happening at
+                    Janata Restaurant today.
+                </p>
+
+            </div>
+
+
+            <div class="admin-date-box">
+
+                <div class="admin-date-icon">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        TODAY
+                    </span>
+
+                    <strong id="dashboardDate">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             STATISTICS
+        ============================================== -->
+
+        <section class="admin-stats">
+
+
+            <!-- ORDERS -->
+
+            <article class="admin-stat-card">
+
+                <div class="admin-stat-top">
+
+                    <div class="admin-stat-icon orange">
+
+                        <i class="fa-solid fa-bag-shopping"></i>
+
+                    </div>
+
+                    <span class="admin-stat-label">
+                        TOTAL ORDERS
+                    </span>
+
+                </div>
+
+
+                <div class="admin-stat-number"
+                     id="totalOrders">
+
+                    0
+
+                </div>
+
+
+                <div class="admin-stat-footer">
+
+                    <span>
+                        All customer orders
+                    </span>
+
+                    <a href="orders.html">
+
+                        View Orders
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- REVENUE -->
+
+            <article class="admin-stat-card">
+
+                <div class="admin-stat-top">
+
+                    <div class="admin-stat-icon green">
+
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                    </div>
+
+                    <span class="admin-stat-label">
+                        TOTAL REVENUE
+                    </span>
+
+                </div>
+
+
+                <div class="admin-stat-number">
+
+                    ₹<span id="totalRevenue">0</span>
+
+                </div>
+
+
+                <div class="admin-stat-footer">
+
+                    <span>
+                        From all orders
+                    </span>
+
+                    <span class="admin-positive">
+
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+
+                        Revenue
+
+                    </span>
+
+                </div>
+
+            </article>
+
+
+            <!-- BOOKINGS -->
+
+            <article class="admin-stat-card">
+
+                <div class="admin-stat-top">
+
+                    <div class="admin-stat-icon blue">
+
+                        <i class="fa-regular fa-calendar-check"></i>
+
+                    </div>
+
+                    <span class="admin-stat-label">
+                        BOOKINGS
+                    </span>
+
+                </div>
+
+
+                <div class="admin-stat-number"
+                     id="totalBookings">
+
+                    0
+
+                </div>
+
+
+                <div class="admin-stat-footer">
+
+                    <span>
+                        Table reservations
+                    </span>
+
+                    <a href="bookings.html">
+
+                        View Bookings
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- CUSTOMERS -->
+
+            <article class="admin-stat-card">
+
+                <div class="admin-stat-top">
+
+                    <div class="admin-stat-icon purple">
+
+                        <i class="fa-solid fa-users"></i>
+
+                    </div>
+
+                    <span class="admin-stat-label">
+                        CUSTOMERS
+                    </span>
+
+                </div>
+
+
+                <div class="admin-stat-number"
+                     id="totalCustomers">
+
+                    0
+
+                </div>
+
+
+                <div class="admin-stat-footer">
+
+                    <span>
+                        Unique customers
+                    </span>
+
+                    <a href="customers.html">
+
+                        View Customers
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =============================================
+             SECONDARY STATS
+        ============================================== -->
+
+        <section class="admin-mini-stats">
+
+
+            <div class="admin-mini-stat">
+
+                <div>
+
+                    <span>
+                        Today's Orders
+                    </span>
+
+                    <strong id="todayOrders">
+                        0
+                    </strong>
+
+                </div>
+
+                <i class="fa-solid fa-receipt"></i>
+
+            </div>
+
+
+            <div class="admin-mini-stat">
+
+                <div>
+
+                    <span>
+                        Today's Revenue
+                    </span>
+
+                    <strong>
+
+                        ₹<span id="todayRevenue">0</span>
+
+                    </strong>
+
+                </div>
+
+                <i class="fa-solid fa-wallet"></i>
+
+            </div>
+
+
+            <div class="admin-mini-stat">
+
+                <div>
+
+                    <span>
+                        Today's Bookings
+                    </span>
+
+                    <strong id="todayBookings">
+                        0
+                    </strong>
+
+                </div>
+
+                <i class="fa-solid fa-chair"></i>
+
+            </div>
+
+
+            <div class="admin-mini-stat">
+
+                <div>
+
+                    <span>
+                        Pending Orders
+                    </span>
+
+                    <strong id="pendingOrders">
+                        0
+                    </strong>
+
+                </div>
+
+                <i class="fa-regular fa-clock"></i>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             DASHBOARD GRID
+        ============================================== -->
+
+        <section class="admin-dashboard-grid">
+
+
+            <!-- =========================================
+                 RECENT ORDERS
+            ========================================== -->
+
+            <div class="admin-panel-card recent-orders-card">
+
+
+                <div class="admin-panel-header">
+
+                    <div>
+
+                        <span>
+                            ORDERS
+                        </span>
+
+                        <h3>
+                            Recent Orders
+                        </h3>
+
+                    </div>
+
+
+                    <a href="orders.html"
+                       class="admin-view-all">
+
+                        View All
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Order
+                                </th>
+
+                                <th>
+                                    Customer
+                                </th>
+
+                                <th>
+                                    Amount
+                                </th>
+
+                                <th>
+                                    Payment
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="recentOrdersTable">
+
+                            <!-- JS -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- EMPTY -->
+
+                <div class="admin-empty-state"
+                     id="ordersEmptyState">
+
+                    <div>
+
+                        <i class="fa-solid fa-bag-shopping"></i>
+
+                    </div>
+
+                    <strong>
+                        No Orders Yet
+                    </strong>
+
+                    <p>
+                        New website orders will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 QUICK ACTIONS
+            ========================================== -->
+
+            <div class="admin-panel-card quick-actions-card">
+
+
+                <div class="admin-panel-header">
+
+                    <div>
+
+                        <span>
+                            SHORTCUTS
+                        </span>
+
+                        <h3>
+                            Quick Actions
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="admin-quick-actions">
+
+
+                    <a href="orders.html"
+                       class="admin-quick-action">
+
+                        <div>
+
+                            <i class="fa-solid fa-bag-shopping"></i>
+
+                        </div>
+
+                        <span>
+                            Manage Orders
+                        </span>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </a>
+
+
+                    <a href="bookings.html"
+                       class="admin-quick-action">
+
+                        <div>
+
+                            <i class="fa-regular fa-calendar-check"></i>
+
+                        </div>
+
+                        <span>
+                            Manage Bookings
+                        </span>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </a>
+
+
+                    <a href="menu.html"
+                       class="admin-quick-action">
+
+                        <div>
+
+                            <i class="fa-solid fa-utensils"></i>
+
+                        </div>
+
+                        <span>
+                            Manage Menu
+                        </span>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </a>
+
+
+                    <a href="customers.html"
+                       class="admin-quick-action">
+
+                        <div>
+
+                            <i class="fa-solid fa-users"></i>
+
+                        </div>
+
+                        <span>
+                            Customers
+                        </span>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </a>
+
+
+                    <a href="../restaurant/index.html"
+                       target="_blank"
+                       class="admin-quick-action">
+
+                        <div>
+
+                            <i class="fa-solid fa-globe"></i>
+
+                        </div>
+
+                        <span>
+                            View Website
+                        </span>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             BOOKINGS
+        ============================================== -->
+
+        <section class="admin-panel-card dashboard-bookings-card">
+
+
+            <div class="admin-panel-header">
+
+                <div>
+
+                    <span>
+                        RESERVATIONS
+                    </span>
+
+                    <h3>
+                        Upcoming Bookings
+                    </h3>
+
+                </div>
+
+
+                <a href="bookings.html"
+                   class="admin-view-all">
+
+                    View All
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <div class="dashboard-bookings"
+                 id="recentBookings">
+
+                <!-- JS -->
+
+            </div>
+
+
+            <div class="admin-empty-state"
+                 id="bookingsEmptyState">
+
+                <div>
+
+                    <i class="fa-regular fa-calendar-check"></i>
+
+                </div>
+
+                <strong>
+                    No Bookings Yet
+                </strong>
+
+                <p>
+                    Customer reservations will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             FOOTER
+        ============================================== -->
+
+        <footer class="admin-footer">
+
+            <p>
+
+                © <span id="adminCurrentYear"></span>
+                Janata Restaurant Admin Panel.
+
+            </p>
+
+
+            <a href="../restaurant/index.html">
+
+                Visit Website
+
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+            </a>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     DASHBOARD TOAST
+===================================================== -->
+
+<div class="admin-toast"
+     id="adminToast">
+
+    <div class="admin-toast-icon">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+    </div>
+
+    <div>
+
+        <strong id="adminToastTitle">
+            Dashboard Updated
+        </strong>
+
+        <span id="adminToastMessage">
+            Latest data has been loaded.
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="../js/admin.js"></script>
+
+</body>
+
+</html>
